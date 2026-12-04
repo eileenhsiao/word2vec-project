@@ -31,7 +31,7 @@ body {
 
 /* ==================== 灰色區塊黑框標示樣式 ==================== */
 .placeholder-box {
-  border: 2px solid var(--border-black);
+  border: 2px solid var(--divider-color); /*最後改none*/
   background-color: #ffffff;
   padding: 20px;
   display: flex;
