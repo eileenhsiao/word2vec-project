@@ -31,7 +31,8 @@ body {
 
 /* ==================== 灰色區塊黑框標示樣式 ==================== */
 .placeholder-box {
-  border: 2px solid var(--divider-color); /*最後改none*/
+  border: 2px solid var(--divider-color);
+  /*最後改none*/
   background-color: #ffffff;
   padding: 20px;
   display: flex;
@@ -287,6 +288,7 @@ body {
 
 /* ==================== 斷點 1：720px（平板螢幕） ==================== */
 @media (max-width: 720px) {
+
   .container,
   .nav-container {
     padding: 0 20px;
@@ -404,5 +406,18 @@ body {
 
   .placeholder-box {
     padding: 14px;
+  }
+
+  .yt-embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-width: none;
+  }
+
+  .yt-embed iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 }
