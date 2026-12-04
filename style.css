@@ -1,0 +1,408 @@
+/* ==================== 基礎重置與變數 ==================== */
+:root {
+  --bg-page: #ffffff;
+  --bg-nav: #e6e6e6;
+  --text-main: #111111;
+  --text-muted: #555555;
+  --border-black: #000000;
+  --divider-color: #999999;
+  --nav-height: 60px;
+  --container-max: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* 原生平滑捲動，並預留頂部導覽列高度避免遮擋標題 */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* ==================== 灰色區塊黑框標示樣式 ==================== */
+.placeholder-box {
+  border: 2px solid var(--border-black);
+  background-color: #ffffff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.placeholder-hint {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==================== 共用容器與分隔線 ==================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.border-top {
+  border-top: 1px solid var(--divider-color);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+/* ==================== 頂部固定導覽列 ==================== */
+.top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid #cccccc;
+  display: flex;
+  align-items: center;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.nav-info-link {
+  font-size: 1rem;
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+}
+
+.nav-info-link:hover {
+  border-color: var(--border-black);
+}
+
+/* ==================== Hero 主視覺與導覽卡片 ==================== */
+.hero-section {
+  padding: 64px 0 72px;
+}
+
+.hero-title-box {
+  max-width: 760px;
+  margin: 0 auto 20px;
+  padding: 28px 24px;
+}
+
+.hero-title-box h1 {
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-subtitle-box {
+  max-width: 880px;
+  margin: 0 auto 44px;
+  padding: 12px 24px;
+}
+
+.hero-subtitle-box p {
+  font-size: 1.2rem;
+}
+
+/* 導覽按鈕網格：上排 2 格置中、下排 3 格並排 */
+.hero-nav-grid {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nav-row-top {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.nav-row-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.nav-card {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 1.2rem;
+  font-weight: 500;
+  min-height: 92px;
+  cursor: pointer;
+}
+
+.nav-card:hover {
+  background-color: #f4f4f4;
+  transform: translateY(-2px);
+}
+
+/* ==================== 一般內容區塊 ==================== */
+.content-section {
+  padding: 64px 0;
+}
+
+.box-large {
+  min-height: 360px;
+}
+
+.box-tall {
+  min-height: 400px;
+}
+
+.box-medium {
+  min-height: 220px;
+}
+
+/* ==================== 雙欄分割區塊（含中央垂直分隔線） ==================== */
+.split-section {
+  padding: 0;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.split-col {
+  padding: 56px 36px;
+}
+
+.split-col:first-child {
+  border-right: 1px solid var(--divider-color);
+  padding-left: 0;
+}
+
+.split-col:last-child {
+  padding-right: 0;
+}
+
+/* ==================== AI 輔助學習紀錄氣泡排版 ==================== */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chat-item {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.chat-bubble {
+  flex: 1;
+  min-height: 76px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 14px 18px;
+}
+
+.chat-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* ==================== 應用案例右側堆疊排版 ==================== */
+.case-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.case-header-bar {
+  min-height: 48px;
+  padding: 10px 16px;
+}
+
+.video-frame {
+  min-height: 190px;
+  gap: 10px;
+}
+
+.play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 38px;
+  border: 2px solid var(--border-black);
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.case-desc-box {
+  min-height: 130px;
+}
+
+/* ==================== 頁尾 ==================== */
+.site-footer {
+  padding: 40px 0;
+}
+
+.footer-info-box {
+  min-height: 80px;
+}
+
+/* ==================== 斷點 1：720px（平板螢幕） ==================== */
+@media (max-width: 720px) {
+  .container,
+  .nav-container {
+    padding: 0 20px;
+  }
+
+  .hero-section {
+    padding: 44px 0 52px;
+  }
+
+  .hero-title-box h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle-box p {
+    font-size: 1.05rem;
+  }
+
+  /* 導覽按鈕改為 2 欄自動排列，避免文字擁擠 */
+  .nav-row-top,
+  .nav-row-bottom {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  /* 雙欄改為單欄堆疊，移除垂直分隔線改為水平分隔線 */
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .split-col {
+    padding: 44px 0;
+  }
+
+  .split-col:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--divider-color);
+  }
+
+  .box-large {
+    min-height: 280px;
+  }
+
+  .box-tall {
+    min-height: 300px;
+  }
+}
+
+/* ==================== 斷點 2：360px（小型手機螢幕） ==================== */
+@media (max-width: 360px) {
+  :root {
+    --nav-height: 52px;
+  }
+
+  .container,
+  .nav-container {
+    padding: 0 14px;
+  }
+
+  .brand-logo {
+    font-size: 1.15rem;
+  }
+
+  .hero-section {
+    padding: 32px 0 40px;
+  }
+
+  .hero-title-box {
+    padding: 18px 12px;
+  }
+
+  .hero-title-box h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-subtitle-box {
+    margin-bottom: 28px;
+    padding: 10px 12px;
+  }
+
+  .hero-subtitle-box p {
+    font-size: 0.95rem;
+  }
+
+  /* 導覽按鈕改為單欄全寬，方便手指點擊 */
+  .nav-row-top,
+  .nav-row-bottom {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .nav-card {
+    min-height: 64px;
+    font-size: 1.05rem;
+    padding: 12px;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .content-section {
+    padding: 36px 0;
+  }
+
+  .split-col {
+    padding: 36px 0;
+  }
+
+  .chat-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .placeholder-box {
+    padding: 14px;
+  }
+}

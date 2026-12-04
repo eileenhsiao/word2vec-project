@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word2Vec 學習與探索</title>
+  <!-- 採用相對路徑引入 CSS，確保 GitHub Pages 子目錄部署正常 -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- 頂部固定導覽列 -->
+  <header class="top-navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">Word2Vec</a>
+      <a href="#my-info" class="nav-info-link">my info</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 主視覺與快速導覽卡片區 -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <!-- [灰色區塊標示 1] 主標題背景框 -->
+        <div class="placeholder-box hero-title-box">
+          <h1>Word2Vec</h1>
+        </div>
+
+        <!-- [灰色區塊標示 2] 一句話描述框 -->
+        <div class="placeholder-box hero-subtitle-box">
+          <p>一句話描述Word2Vec（請在此替換你的核心摘要）</p>
+        </div>
+
+        <!-- 導覽按鈕群組：對應設計圖上排 2 格、下排 3 格 -->
+        <nav class="hero-nav-grid" aria-label="章節快速導覽">
+          <!-- 上排 2 格 -->
+          <div class="nav-row-top">
+            <a href="#algo-intro" class="placeholder-box nav-card">
+              <span>Word2Vec演算法介紹</span>
+            </a>
+            <a href="#ai-record-verify" class="placeholder-box nav-card">
+              <span>AI輔助學習紀錄<br />查證與修正</span>
+            </a>
+          </div>
+
+          <!-- 下排 3 格 -->
+          <div class="nav-row-bottom">
+            <a href="#visualization" class="placeholder-box nav-card">
+              <span>視覺化說明</span>
+            </a>
+            <a href="#play-and-cases" class="placeholder-box nav-card">
+              <span>實際遊玩<br />應用案例</span>
+            </a>
+            <a href="#reflection" class="placeholder-box nav-card">
+              <span>學習反思</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 區塊一：Word2Vec演算法介紹 -->
+    <section id="algo-intro" class="content-section border-top">
+      <div class="container">
+        <h2 class="section-title text-center">Word2Vec演算法介紹</h2>
+        <!-- [灰色區塊標示 3] 演算法介紹大區塊（可放文字說明或架構圖） -->
+        <div class="placeholder-box box-large">
+          <p class="placeholder-hint">[演算法介紹內容區：可在此輸入 CBOW / Skip-gram 說明或插入圖片]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊二：雙欄設計（左：AI輔助學習紀錄 / 右：查證與修正） -->
+    <section id="ai-record-verify" class="content-section border-top split-section">
+      <div class="container split-grid">
+        <!-- 左欄：AI輔助學習紀錄 -->
+        <div class="split-col">
+          <h2 class="section-title">AI輔助學習紀錄</h2>
+          <!-- [灰色區塊標示 4] 對話紀錄氣泡區 -->
+          <div class="chat-list">
+            <div class="chat-item chat-right">
+              <div class="placeholder-box chat-bubble">
+                <p class="placeholder-hint">[提問 1：輸入你問 AI 的問題]</p>
+              </div>
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+            </div>
+
+            <div class="chat-item chat-left">
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+              <div class="placeholder-box chat-bubble">
+                <p class="placeholder-hint">[AI 回覆 1：摘要 AI 的回答重點]</p>
+              </div>
+            </div>
+
+            <div class="chat-item chat-right">
+              <div class="placeholder-box chat-bubble">
+                <p class="placeholder-hint">[提問 2：輸入你的追問內容]</p>
+              </div>
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+            </div>
+
+            <div class="chat-item chat-left">
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+              <div class="placeholder-box chat-bubble">
+                <p class="placeholder-hint">[AI 回覆 2：摘要 AI 的補充說明]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄：查證與修正 -->
+        <div class="split-col">
+          <h2 class="section-title">查證與修正</h2>
+          <!-- [灰色區塊標示 5] 查證與修正內容框 -->
+          <div class="placeholder-box box-tall">
+            <p class="placeholder-hint">[查證與修正區：記錄對 AI 回答的事實查核、論文比對與修正筆記]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊三：視覺化說明 -->
+    <section id="visualization" class="content-section border-top">
+      <div class="container">
+        <h2 class="section-title">視覺化說明</h2>
+        <!-- [灰色區塊標示 6] 視覺化展示大區塊 -->
+        <div class="placeholder-box box-large">
+          <p class="placeholder-hint">[視覺化說明區：可放入詞向量空間投影圖、餘弦相似度圖表或互動 Canvas]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊四：雙欄設計（左：實際遊玩 / 右：應用案例） -->
+    <section id="play-and-cases" class="content-section border-top split-section">
+      <div class="container split-grid">
+        <!-- 左欄：實際遊玩 -->
+        <div class="split-col">
+          <h2 class="section-title text-center">實際遊玩</h2>
+          <!-- [灰色區塊標示 7] 實際遊玩展示框 -->
+          <div class="placeholder-box box-tall">
+            <p class="placeholder-hint">[實際遊玩區：可放入詞彙類比測試結果截圖或互動小工具]</p>
+          </div>
+        </div>
+
+        <!-- 右欄：應用案例 -->
+        <div class="split-col">
+          <h2 class="section-title text-center">應用案例</h2>
+          <div class="case-stack">
+            <!-- [灰色區塊標示 8] 應用案例上方標題/簡介條 -->
+            <div class="placeholder-box case-header-bar">
+              <p class="placeholder-hint">[應用案例標題或一句話引言]</p>
+            </div>
+
+            <!-- 設計圖中原本即為黑框的影音播放器區塊 -->
+            <div class="placeholder-box video-frame">
+              <span class="play-icon" aria-label="影片播放預留區">▶</span>
+              <p class="placeholder-hint">[可在此嵌入 YouTube iframe 或本地 &lt;video&gt;]</p>
+            </div>
+
+            <!-- [灰色區塊標示 9] 應用案例下方說明框 -->
+            <div class="placeholder-box case-desc-box">
+              <p class="placeholder-hint">[應用案例詳細文字說明區]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊五：學習反思 -->
+    <section id="reflection" class="content-section border-top">
+      <div class="container">
+        <h2 class="section-title">學習反思</h2>
+        <!-- [灰色區塊標示 10] 學習反思內容框 -->
+        <div class="placeholder-box box-medium">
+          <p class="placeholder-hint">[學習反思區：寫下本次專題的心得、遇到的困難與未來延伸方向]</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾（對應右上角 my info 跳轉目標） -->
+  <footer id="my-info" class="site-footer border-top">
+    <div class="container">
+      <div class="placeholder-box footer-info-box">
+        <p><strong>my info</strong> ｜ 作者資訊 / 聯絡方式 / GitHub 連結預留區</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 採用相對路徑引入 JS -->
+  <script src="./script.js"></script>
+</body>
+</html>
