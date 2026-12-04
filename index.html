@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +8,7 @@
   <!-- 採用相對路徑引入 CSS，確保 GitHub Pages 子目錄部署正常 -->
   <link rel="stylesheet" href="./style.css" />
 </head>
+
 <body>
 
   <!-- 頂部固定導覽列 -->
@@ -152,9 +154,12 @@
             </div>
 
             <!-- 設計圖中原本即為黑框的影音播放器區塊 -->
-            <div class="placeholder-box video-frame">
-              <span class="play-icon" aria-label="影片播放預留區">▶</span>
-              <p class="placeholder-hint">[可在此嵌入 YouTube iframe 或本地 &lt;video&gt;]</p>
+            <div class="placeholder-box video-frame">              
+              <iframe src="https://youtu.be/22wsqzDpnrE?si=xK1HcMi2kpmm7NbO" title="YouTube"
+                
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+              </iframe>
             </div>
 
             <!-- [灰色區塊標示 9] 應用案例下方說明框 -->
@@ -190,4 +195,5 @@
   <!-- 採用相對路徑引入 JS -->
   <script src="./script.js"></script>
 </body>
+
 </html>
