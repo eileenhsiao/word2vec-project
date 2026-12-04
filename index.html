@@ -138,9 +138,39 @@
         <!-- 左欄：實際遊玩 -->
         <div class="split-col">
           <h2 class="section-title text-center">實際遊玩</h2>
-          <!-- [灰色區塊標示 7] 實際遊玩展示框 -->
-          <div class="placeholder-box box-tall">
-            <p class="placeholder-hint">[實際遊玩區：可放入詞彙類比測試結果截圖或互動小工具]</p>
+          <!-- 語意猜字互動遊戲區 -->
+          <div class="semantle-app">
+            <div class="semantle-header">
+              <h3>語意猜字</h3>
+              <div class="semantle-controls">
+                <label for="puzzle-select">關卡：</label>
+                <select id="puzzle-select"></select>
+                <button id="reset-btn" class="reset-btn" title="清除目前這一題的存檔紀錄">重玩本題</button>
+              </div>
+            </div>
+
+            <div class="semantle-hints" id="hint-box">載入題庫中...</div>
+
+            <div class="semantle-input-group">
+              <input type="text" id="guess-input" placeholder="輸入英文單字 (例如: water)..." autocomplete="off" />
+              <button id="guess-btn" class="guess-btn">猜測</button>
+            </div>
+
+            <div id="message" class="semantle-message"></div>
+
+            <div class="semantle-table-wrap">
+              <table class="semantle-table">
+                <thead>
+                  <tr>
+                    <th style="width: 12%;">#</th>
+                    <th style="width: 28%;">單字</th>
+                    <th style="width: 22%;">相似度</th>
+                    <th style="width: 38%;">接近程度 (前 5000 名)</th>
+                  </tr>
+                </thead>
+                <tbody id="guess-list"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "file": "puzzles/puzzle_1.json"
+  },
+  {
+    "id": 2,
+    "file": "puzzles/puzzle_2.json"
+  },
+  {
+    "id": 3,
+    "file": "puzzles/puzzle_3.json"
+  },
+  {
+    "id": 4,
+    "file": "puzzles/puzzle_4.json"
+  },
+  {
+    "id": 5,
+    "file": "puzzles/puzzle_5.json"
+  },
+  {
+    "id": 6,
+    "file": "puzzles/puzzle_6.json"
+  },
+  {
+    "id": 7,
+    "file": "puzzles/puzzle_7.json"
+  },
+  {
+    "id": 8,
+    "file": "puzzles/puzzle_8.json"
+  },
+  {
+    "id": 9,
+    "file": "puzzles/puzzle_9.json"
+  },
+  {
+    "id": 10,
+    "file": "puzzles/puzzle_10.json"
+  },
+  {
+    "id": 11,
+    "file": "puzzles/puzzle_11.json"
+  },
+  {
+    "id": 12,
+    "file": "puzzles/puzzle_12.json"
+  },
+  {
+    "id": 13,
+    "file": "puzzles/puzzle_13.json"
+  },
+  {
+    "id": 14,
+    "file": "puzzles/puzzle_14.json"
+  },
+  {
+    "id": 15,
+    "file": "puzzles/puzzle_15.json"
+  },
+  {
+    "id": 16,
+    "file": "puzzles/puzzle_16.json"
+  },
+  {
+    "id": 17,
+    "file": "puzzles/puzzle_17.json"
+  },
+  {
+    "id": 18,
+    "file": "puzzles/puzzle_18.json"
+  },
+  {
+    "id": 19,
+    "file": "puzzles/puzzle_19.json"
+  },
+  {
+    "id": 20,
+    "file": "puzzles/puzzle_20.json"
+  },
+  {
+    "id": 21,
+    "file": "puzzles/puzzle_21.json"
+  },
+  {
+    "id": 22,
+    "file": "puzzles/puzzle_22.json"
+  },
+  {
+    "id": 23,
+    "file": "puzzles/puzzle_23.json"
+  },
+  {
+    "id": 24,
+    "file": "puzzles/puzzle_24.json"
+  },
+  {
+    "id": 25,
+    "file": "puzzles/puzzle_25.json"
+  },
+  {
+    "id": 26,
+    "file": "puzzles/puzzle_26.json"
+  },
+  {
+    "id": 27,
+    "file": "puzzles/puzzle_27.json"
+  },
+  {
+    "id": 28,
+    "file": "puzzles/puzzle_28.json"
+  },
+  {
+    "id": 29,
+    "file": "puzzles/puzzle_29.json"
+  },
+  {
+    "id": 30,
+    "file": "puzzles/puzzle_30.json"
+  }
+]

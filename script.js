@@ -28,4 +28,215 @@ document.addEventListener("DOMContentLoaded", () => {
       history.pushState(null, "", targetId);
     });
   });
+  // ==================== 實際遊玩：語意猜字遊戲邏輯 ====================
+  let currentPuzzle = null;
+  let guesses = [];
+  let latestWord = "";
+
+  const selectEl = document.getElementById("puzzle-select");
+  const resetBtn = document.getElementById("reset-btn");
+  const hintBox = document.getElementById("hint-box");
+  const inputEl = document.getElementById("guess-input");
+  const btnEl = document.getElementById("guess-btn");
+  const msgEl = document.getElementById("message");
+  const listEl = document.getElementById("guess-list");
+
+  function getStorageKey(puzzleId) {
+    return `my_semantle_puzzle_${puzzleId}`;
+  }
+
+  function saveProgress() {
+    if (!currentPuzzle) return;
+    const dataToSave = {
+      guesses: guesses,
+      latestWord: latestWord,
+    };
+    localStorage.setItem(getStorageKey(currentPuzzle.id), JSON.stringify(dataToSave));
+  }
+
+  function loadProgress(puzzleId) {
+    const saved = localStorage.getItem(getStorageKey(puzzleId));
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        guesses = parsed.guesses || [];
+        latestWord = parsed.latestWord || "";
+        return;
+      } catch (e) {
+        console.error("存檔讀取失敗，將重置進度", e);
+      }
+    }
+    guesses = [];
+    latestWord = "";
+  }
+
+  async function initSemantle() {
+    if (!selectEl) return;
+    try {
+      const res = await fetch("./puzzles/index.json");
+      const indexData = await res.json();
+
+      indexData.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.file;
+        const saved = localStorage.getItem(getStorageKey(item.id));
+        const isSolved = saved && JSON.parse(saved).guesses?.some((g) => g.rank === 0);
+        opt.textContent = `第 ${item.id} 題 ${isSolved ? "✅" : ""}`;
+        selectEl.appendChild(opt);
+      });
+
+      const lastPuzzleFile = localStorage.getItem("my_semantle_last_puzzle");
+      const targetFile = indexData.some((i) => i.file === lastPuzzleFile)
+        ? lastPuzzleFile
+        : indexData[0]?.file;
+
+      if (targetFile) {
+        selectEl.value = targetFile;
+        loadPuzzle(targetFile);
+      }
+
+      selectEl.addEventListener("change", (e) => {
+        localStorage.setItem("my_semantle_last_puzzle", e.target.value);
+        loadPuzzle(e.target.value);
+      });
+    } catch (err) {
+      msgEl.textContent = "無法讀取題庫，請確認 puzzles 資料夾已上傳並使用伺服器開啟。";
+    }
+  }
+
+  async function loadPuzzle(filePath) {
+    const normalizedPath = filePath.startsWith("./") ? filePath : `./${filePath}`;
+    const res = await fetch(normalizedPath);
+    currentPuzzle = await res.json();
+
+    loadProgress(currentPuzzle.id);
+    msgEl.textContent = "";
+
+    hintBox.innerHTML = `
+      本題線索：最接近的第 1 名相似度為 <strong>${currentPuzzle.top1_score}%</strong>，
+      第 10 名為 <strong>${currentPuzzle.top10_score}%</strong>，
+      第 1000 名為 <strong>${currentPuzzle.top1000_score}%</strong>。
+    `;
+
+    const solvedRecord = guesses.find((g) => g.rank === 0);
+    if (solvedRecord) {
+      msgEl.style.color = "#198754";
+      msgEl.textContent = `🎉 本題已破關！答案是 "${solvedRecord.word}"（共猜了 ${guesses.length} 次）。`;
+    }
+
+    renderTable();
+  }
+
+  function handleGuess() {
+    if (!currentPuzzle) return;
+    const word = inputEl.value.toLowerCase().trim();
+    inputEl.value = "";
+    msgEl.textContent = "";
+    msgEl.style.color = "#dc3545";
+
+    if (!word || !/^[a-z]+$/.test(word)) {
+      msgEl.textContent = "請輸入有效的純英文字母單字。";
+      return;
+    }
+
+    if (guesses.some((g) => g.word === word)) {
+      msgEl.textContent = `你已經猜過 "${word}" 了！`;
+      latestWord = word;
+      saveProgress();
+      renderTable();
+      return;
+    }
+
+    const record = currentPuzzle.words[word];
+    let score = 0;
+    let rank = null;
+
+    if (record) {
+      score = record[0];
+      rank = record[1];
+    } else {
+      score = 0;
+      rank = 5001;
+    }
+
+    latestWord = word;
+    guesses.push({
+      order: guesses.length + 1,
+      word: word,
+      score: score,
+      rank: rank,
+    });
+
+    saveProgress();
+
+    if (rank === 0) {
+      msgEl.style.color = "#198754";
+      msgEl.textContent = `恭喜答對！答案就是 "${word}"（共猜了 ${guesses.length} 次）！`;
+      const currentOption = selectEl.options[selectEl.selectedIndex];
+      if (!currentOption.textContent.includes("✅")) {
+        currentOption.textContent += " ✅";
+      }
+    }
+
+    renderTable();
+  }
+
+  function renderTable() {
+    const sorted = [...guesses].sort((a, b) => b.score - a.score);
+    listEl.innerHTML = "";
+
+    sorted.forEach((item) => {
+      const tr = document.createElement("tr");
+      if (item.word === latestWord) tr.classList.add("latest-guess");
+
+      let rankDisplay = "";
+      let barPercent = 0;
+
+      if (item.rank === 0) {
+        rankDisplay = "🎉 正確答案！";
+        barPercent = 100;
+      } else if (item.rank <= 5000) {
+        rankDisplay = `第 ${item.rank} 名 / 5000`;
+        barPercent = Math.max(5, Math.round(((5000 - item.rank) / 5000) * 100));
+      } else {
+        rankDisplay = "距離很遠 (5000名外)";
+        barPercent = 0;
+      }
+
+      const scoreText = item.rank <= 5000 ? `${item.score.toFixed(2)}%` : "冷門 / 遠離";
+
+      tr.innerHTML = `
+        <td>${item.order}</td>
+        <td><strong>${item.word}</strong></td>
+        <td>${scoreText}</td>
+        <td>
+          <div style="font-size: 0.82rem; margin-bottom: 4px;">${rankDisplay}</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: ${barPercent}%;"></div></div>
+        </td>
+      `;
+      listEl.appendChild(tr);
+    });
+  }
+
+  if (resetBtn && btnEl && inputEl) {
+    resetBtn.addEventListener("click", () => {
+      if (!currentPuzzle) return;
+      if (confirm(`確定要清除「第 ${currentPuzzle.id} 題」的所有猜測紀錄並重新開始嗎？`)) {
+        localStorage.removeItem(getStorageKey(currentPuzzle.id));
+        guesses = [];
+        latestWord = "";
+        msgEl.textContent = "";
+        const currentOption = selectEl.options[selectEl.selectedIndex];
+        currentOption.textContent = `第 ${currentPuzzle.id} 題 `;
+        renderTable();
+      }
+    });
+
+    btnEl.addEventListener("click", handleGuess);
+    inputEl.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") handleGuess();
+    });
+
+    initSemantle();
+  }
 });
