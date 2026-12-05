@@ -338,6 +338,20 @@ body {
   background-color: #5c636a;
 }
 
+.semantle-app .giveup-btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  background-color: #dc3545;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.semantle-app .giveup-btn:hover {
+  background-color: #bb2d3b;
+}
+
 .semantle-hints {
   background: #e9ecef;
   padding: 12px 14px;

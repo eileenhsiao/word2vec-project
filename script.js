@@ -48,10 +48,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function saveProgress() {
     if (!currentPuzzle) return;
-    localStorage.setItem(getStorageKey(currentPuzzle.id), JSON.stringify({
+    const dataToSave = {
       guesses: guesses,
-      latestWord: latestWord
-    }));
+      latestWord: latestWord,
+    };
+    localStorage.setItem(getStorageKey(currentPuzzle.id), JSON.stringify(dataToSave));
   }
 
   function loadProgress(puzzleId) {
@@ -63,29 +64,30 @@ document.addEventListener("DOMContentLoaded", () => {
         latestWord = parsed.latestWord || "";
         return;
       } catch (e) {
-        console.error("存檔讀取失敗", e);
+        console.error("存檔讀取失敗，將重置進度", e);
       }
     }
     guesses = [];
     latestWord = "";
   }
 
-  async function init() {
+  async function initSemantle() {
+    if (!selectEl) return;
     try {
-      const res = await fetch("puzzles/index.json");
+      const res = await fetch("./puzzles/index.json");
       const indexData = await res.json();
 
-      indexData.forEach(item => {
+      indexData.forEach((item) => {
         const opt = document.createElement("option");
         opt.value = item.file;
         const saved = localStorage.getItem(getStorageKey(item.id));
-        const isSolved = saved && JSON.parse(saved).guesses?.some(g => g.rank === 0);
+        const isSolved = saved && JSON.parse(saved).guesses?.some((g) => g.rank === 0);
         opt.textContent = `第 ${item.id} 題 ${isSolved ? "✅" : ""}`;
         selectEl.appendChild(opt);
       });
 
       const lastPuzzleFile = localStorage.getItem("my_semantle_last_puzzle");
-      const targetFile = indexData.some(i => i.file === lastPuzzleFile)
+      const targetFile = indexData.some((i) => i.file === lastPuzzleFile)
         ? lastPuzzleFile
         : indexData[0]?.file;
 
@@ -99,24 +101,25 @@ document.addEventListener("DOMContentLoaded", () => {
         loadPuzzle(e.target.value);
       });
     } catch (err) {
-      msgEl.textContent = "無法讀取題庫，請確認是否已執行 Python 腳本並使用 Live Server 開啟。";
+      msgEl.textContent = "無法讀取題庫，請確認 puzzles 資料夾已上傳並使用伺服器開啟。";
     }
   }
 
   async function loadPuzzle(filePath) {
-    const res = await fetch(filePath);
+    const normalizedPath = filePath.startsWith("./") ? filePath : `./${filePath}`;
+    const res = await fetch(normalizedPath);
     currentPuzzle = await res.json();
 
     loadProgress(currentPuzzle.id);
     msgEl.textContent = "";
 
     hintBox.innerHTML = `
-        本題線索：最接近的第 1 名相似度為 <strong>${currentPuzzle.top1_score}%</strong>，
-        第 10 名為 <strong>${currentPuzzle.top10_score}%</strong>，
-        第 1000 名門檻為 <strong>${currentPuzzle.top1000_score}%</strong>。
-      `;
+    本題線索：最接近的第 1 名相似度為 <strong>${currentPuzzle.top1_score}%</strong>，
+    第 10 名為 <strong>${currentPuzzle.top10_score}%</strong>，
+    第 1000 名門檻為 <strong>${currentPuzzle.top1000_score}%</strong>。
+  `;
 
-    const solvedRecord = guesses.find(g => g.rank === 0);
+    const solvedRecord = guesses.find((g) => g.rank === 0);
     if (solvedRecord) {
       msgEl.style.color = "#198754";
       msgEl.textContent = `🎉 本題已破關！答案是 "${solvedRecord.word}"（共猜了 ${guesses.length} 次）。`;
@@ -137,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (guesses.some(g => g.word === word)) {
+    if (guesses.some((g) => g.word === word)) {
       msgEl.textContent = `你已經猜過 "${word}" 了！`;
       latestWord = word;
       saveProgress();
@@ -149,7 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let score = 0;
     let rank = null;
 
-    // 判定是否在前 1000 名內
     if (record && record[1] <= 1000) {
       score = record[0];
       rank = record[1];
@@ -163,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
       order: guesses.length + 1,
       word: word,
       score: score,
-      rank: rank
+      rank: rank,
     });
 
     saveProgress();
@@ -184,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sorted = [...guesses].sort((a, b) => b.score - a.score);
     listEl.innerHTML = "";
 
-    sorted.forEach(item => {
+    sorted.forEach((item) => {
       const tr = document.createElement("tr");
       if (item.word === latestWord) tr.classList.add("latest-guess");
 
@@ -196,53 +198,58 @@ document.addEventListener("DOMContentLoaded", () => {
         barPercent = 100;
       } else if (item.rank <= 1000) {
         rankDisplay = `第 ${item.rank} 名 / 1000`;
-        // 進度條依 1000 名比例計算 (第 1000 名約 5%，第 1 名近 100%)
         barPercent = Math.max(5, Math.round(((1000 - item.rank) / 1000) * 100));
+      } else if (item.rank <= 5000) {
+        rankDisplay = `第 ${item.rank} 名 / 5000`;
+        barPercent = Math.max(5, Math.round(((5000 - item.rank) / 5000) * 100));
       } else {
-        rankDisplay = "距離很遠 (1000名外)";
+        rankDisplay = "距離很遠 (5000名外)";
         barPercent = 0;
       }
 
-      const scoreText = item.rank <= 1000 ? `${item.score.toFixed(2)}%` : "冷門 / 遠離";
+      const scoreText = item.rank <= 5000 ? `${item.score.toFixed(2)}%` : "冷門 / 遠離";
 
       tr.innerHTML = `
-          <td>${item.order}</td>
-          <td><strong>${item.word}</strong></td>
-          <td>${scoreText}</td>
-          <td>
-            <div style="font-size: 0.85rem; margin-bottom: 4px;">${rankDisplay}</div>
-            <div class="bar-bg"><div class="bar-fill" style="width: ${barPercent}%;"></div></div>
-          </td>
-        `;
+        <td>${item.order}</td>
+        <td><strong>${item.word}</strong></td>
+        <td>${scoreText}</td>
+        <td>
+          <div style="font-size: 0.82rem; margin-bottom: 4px;">${rankDisplay}</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: ${barPercent}%;"></div></div>
+        </td>
+      `;
       listEl.appendChild(tr);
     });
   }
 
-  giveupBtn.addEventListener("click", () => {
-    if (!currentPuzzle) return;
-    if (confirm("確定要放棄並直接查看本題答案嗎？")) {
-      msgEl.style.color = "#0d6efd";
-      msgEl.textContent = `本題的正確答案是：「${currentPuzzle.target}」`;
-    }
-  });
+  if (resetBtn && btnEl && inputEl) {
+    resetBtn.addEventListener("click", () => {
+      if (!currentPuzzle) return;
+      if (confirm(`確定要清除「第 ${currentPuzzle.id} 題」的所有猜測紀錄並重新開始嗎？`)) {
+        localStorage.removeItem(getStorageKey(currentPuzzle.id));
+        guesses = [];
+        latestWord = "";
+        msgEl.textContent = "";
+        const currentOption = selectEl.options[selectEl.selectedIndex];
+        currentOption.textContent = `第 ${currentPuzzle.id} 題 `;
+        renderTable();
+      }
+      if (giveupBtn) {
+        giveupBtn.addEventListener("click", () => {
+          if (!currentPuzzle) return;
+          if (confirm("確定要放棄並直接查看本題答案嗎？")) {
+            msgEl.style.color = "#0d6efd";
+            msgEl.textContent = `本題的正確答案是：「${currentPuzzle.target}」`;
+          }
+        });
+      }
+    });
 
-  resetBtn.addEventListener("click", () => {
-    if (!currentPuzzle) return;
-    if (confirm(`確定要清除「第 ${currentPuzzle.id} 題」的所有猜測紀錄並重新開始嗎？`)) {
-      localStorage.removeItem(getStorageKey(currentPuzzle.id));
-      guesses = [];
-      latestWord = "";
-      msgEl.textContent = "";
-      const currentOption = selectEl.options[selectEl.selectedIndex];
-      currentOption.textContent = `第 ${currentPuzzle.id} 題 `;
-      renderTable();
-    }
-  });
+    btnEl.addEventListener("click", handleGuess);
+    inputEl.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") handleGuess();
+    });
 
-  btnEl.addEventListener("click", handleGuess);
-  inputEl.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") handleGuess();
-  });
-
-  init();
+    initSemantle();
+  }
 });

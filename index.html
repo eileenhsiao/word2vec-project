@@ -181,31 +181,37 @@
           <!-- 語意猜字互動遊戲區 -->
           <div class="semantle-app">
             <div class="semantle-header">
-              <h1>語意猜字</h1>
-              <div class="controls">
+              <h3>語意猜字</h3>
+              <div class="semantle-controls">
                 <label for="puzzle-select">關卡：</label>
                 <select id="puzzle-select"></select>
-                <button id="giveup-btn" class="giveup-btn">看答案</button>
+                <div class="semantle-controls">
+              <label for="puzzle-select">關卡：</label>
+              <select id="puzzle-select"></select>
+              <button id="giveup-btn" class="giveup-btn">看答案</button>
+              <button id="reset-btn" class="reset-btn" title="清除目前這一題的存檔紀錄">重玩本題</button>
+            </div>
                 <button id="reset-btn" class="reset-btn" title="清除目前這一題的存檔紀錄">重玩本題</button>
               </div>
-              </header>
+            </div>
 
-              <div class="hints" id="hint-box">載入題庫中...</div>
+            <!--<div class="semantle-hints" id="hint-box">載入題庫中...</div>-->
 
-              <div class="input-group">
-                <input type="text" id="guess-input" placeholder="輸入英文單字 (例如: water)..." autocomplete="off">
-                <button id="guess-btn" class="guess-btn">猜測</button>
-              </div>
+            <div class="semantle-input-group">
+              <input type="text" id="guess-input" placeholder="輸入英文單字 (例如: water)..." autocomplete="off" />
+              <button id="guess-btn" class="guess-btn">猜測</button>
+            </div>
 
-              <div id="message"></div>
+            <div id="message" class="semantle-message"></div>
 
-              <table>
+            <div class="semantle-table-wrap">
+              <table class="semantle-table">
                 <thead>
                   <tr>
                     <th style="width: 12%;">#</th>
                     <th style="width: 28%;">單字</th>
-                    <th style="width: 20%;">相似度</th>
-                    <th style="width: 40%;">接近程度 (前1000名)</th>
+                    <th style="width: 22%;">相似度</th>
+                    <th style="width: 38%;">接近程度 (前1000名)</th>
                   </tr>
                 </thead>
                 <tbody id="guess-list"></tbody>
@@ -324,11 +330,12 @@
     <div class="container">
       <div class="text-center footer-info-box">
         <p class="footer-links">
-          present by 數位四甲 111219026 蕭郁穎 ｜
-          <a href="你的GitHub網址" target="_github" rel="noopener noreferrer">前往GitHub</a> ｜
+          present by 數位四甲 111219026 蕭郁穎 ｜ 
+          <a href="你的GitHub網址" target="_github" rel="noopener noreferrer">前往GitHub</a> ｜ 
           <a href="https://hackmd.io/@gUlR9DP6TmuMFk8cwIvoQQ/SJ_oZyuDA
-" target="_ref1" rel="noopener noreferrer">參考資料1</a> ｜
-          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref2" rel="noopener noreferrer">參考資料2</a>
+" target="_ref1" rel="noopener noreferrer">參考資料1</a> ｜ 
+          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref2"
+            rel="noopener noreferrer">參考資料2</a>
         </p>
       </div>
     </div>
