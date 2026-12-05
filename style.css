@@ -561,4 +561,60 @@ body {
     height: 100%;
     border: 0;
   }
+  .collapsible-box {
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+    overflow: hidden;
+  }
+
+  .collapsible-box summary {
+    list-style: none; /* 隱藏瀏覽器預設的三角形 */
+    cursor: pointer;
+    padding: 14px 20px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f2f2f2;
+    transition: background-color 0.2s ease;
+    user-select: none;
+  }
+
+  /* 針對 Safari 隱藏預設箭頭 */
+  .collapsible-box summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .collapsible-box summary:hover {
+    background-color: #e8e8e8;
+  }
+
+  /* 自訂小箭頭樣式與旋轉動畫 */
+  .collapsible-box .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.25s ease;
+  }
+
+  /* 展開時讓箭頭旋轉 180 度 */
+  .collapsible-box[open] .arrow {
+    transform: rotate(180deg);
+  }
+
+  .collapsible-content {
+    padding: 18px 24px;
+    line-height: 1.7;
+    background-color: #ffffff;
+    border-top: 1px solid #ddd;
+  }
+
+  .collapsible-content ul {
+    padding-left: 22px;
+    margin: 8px 0;
+  }
+
+  .collapsible-content li {
+    margin-bottom: 8px;
+  }
 }
