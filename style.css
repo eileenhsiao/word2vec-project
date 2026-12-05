@@ -652,6 +652,34 @@ body {
     border: 0;
   }
 
+.collapsible-box {
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+    overflow: hidden;
+  }
+
+  .collapsible-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 20px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f2f2f2;
+    transition: background-color 0.2s ease;
+    user-select: none;
+  }
+
+  .collapsible-box summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .collapsible-box summary:hover {
+    background-color: #e8e8e8;
+  }
+
   .collapsible-content {
   padding: 18px 24px;
   line-height: 1.75;
