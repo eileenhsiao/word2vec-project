@@ -181,31 +181,31 @@
           <!-- 語意猜字互動遊戲區 -->
           <div class="semantle-app">
             <div class="semantle-header">
-              <h3>語意猜字</h3>
-              <div class="semantle-controls">
+              <h1>語意猜字</h1>
+              <div class="controls">
                 <label for="puzzle-select">關卡：</label>
                 <select id="puzzle-select"></select>
+                <button id="giveup-btn" class="giveup-btn">看答案</button>
                 <button id="reset-btn" class="reset-btn" title="清除目前這一題的存檔紀錄">重玩本題</button>
               </div>
-            </div>
+              </header>
 
-            <!--<div class="semantle-hints" id="hint-box">載入題庫中...</div>-->
+              <div class="hints" id="hint-box">載入題庫中...</div>
 
-            <div class="semantle-input-group">
-              <input type="text" id="guess-input" placeholder="輸入英文單字 (例如: water)..." autocomplete="off" />
-              <button id="guess-btn" class="guess-btn">猜測</button>
-            </div>
+              <div class="input-group">
+                <input type="text" id="guess-input" placeholder="輸入英文單字 (例如: water)..." autocomplete="off">
+                <button id="guess-btn" class="guess-btn">猜測</button>
+              </div>
 
-            <div id="message" class="semantle-message"></div>
+              <div id="message"></div>
 
-            <div class="semantle-table-wrap">
-              <table class="semantle-table">
+              <table>
                 <thead>
                   <tr>
                     <th style="width: 12%;">#</th>
                     <th style="width: 28%;">單字</th>
-                    <th style="width: 22%;">相似度</th>
-                    <th style="width: 38%;">接近程度 (前 5000 名)</th>
+                    <th style="width: 20%;">相似度</th>
+                    <th style="width: 40%;">接近程度 (前1000名)</th>
                   </tr>
                 </thead>
                 <tbody id="guess-list"></tbody>
@@ -236,7 +236,7 @@
             <!-- [灰色區塊標示 9] 應用案例下方說明框 -->
             <div class="case-desc-box">
               <p class="">其實選擇Word2Vec的原因就是因為最近看了魔鬼的計謀3之後覺得Hidden
-                Word這個遊戲很有趣，在玩家給出提示詞時，也在想它是如何計算相似度的，明明有些單詞在我們腦中是高相關，但AI計算出來的相似度卻不高，或著明明是反義詞卻也可以產生高相似度。</p>
+                Word這個遊戲很有趣。<br>在玩家給出提示詞時，也在想它是如何計算相似度。明明有些單詞在我們腦中是高相關，但AI計算出來的相似度卻不高，或著明明是反義詞卻也可以產生高相似度。</p>
               <br>
               <!-- 1. 遊戲介紹（可展開/收起） -->
               <details class="collapsible-box">
@@ -322,14 +322,13 @@
   <!-- 頁尾（對應右上角 my info 跳轉目標） -->
   <footer id="my-info" class="site-footer border-top">
     <div class="container">
-      <div class="placeholder-box footer-info-box">
+      <div class="text-center footer-info-box">
         <p class="footer-links">
-          數位四甲 111219026 蕭郁穎 ｜ 
-          <a href="你的GitHub網址" target="_github" rel="noopener noreferrer">前往GitHub</a> ｜ 
+          present by 數位四甲 111219026 蕭郁穎 ｜
+          <a href="你的GitHub網址" target="_github" rel="noopener noreferrer">前往GitHub</a> ｜
           <a href="https://hackmd.io/@gUlR9DP6TmuMFk8cwIvoQQ/SJ_oZyuDA
-" target="_ref1" rel="noopener noreferrer">參考資料1</a> ｜ 
-          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref2"
-            rel="noopener noreferrer">參考資料2</a>
+" target="_ref1" rel="noopener noreferrer">參考資料1</a> ｜
+          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref2" rel="noopener noreferrer">參考資料2</a>
         </p>
       </div>
     </div>

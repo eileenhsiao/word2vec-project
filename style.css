@@ -629,13 +629,13 @@ body {
   }
 
   .footer-links a {
-    color: #0066cc;          /* 設定連結顏色 */
+    color: #002851;          /* 設定連結顏色 */
     text-decoration: none;   /* 移除預設底線 */
     margin: 0 4px;           /* 稍微增加文字與分隔線的左右間距 */
   }
 
   .footer-links a:hover {
     text-decoration: underline; /* 滑鼠移過去時才顯示底線 */
-    color: #004499;             /* 滑鼠移過去時顏色變深 */
+    color: #000915;             /* 滑鼠移過去時變顏色 */
   }
 }
