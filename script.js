@@ -97,8 +97,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       selectEl.addEventListener("change", (e) => {
-        localStorage.setItem("my_semantle_last_puzzle", e.target.value);
-        loadPuzzle(e.target.value);
+        const selectedFile = e.target.value;
+        localStorage.setItem("my_semantle_last_puzzle", selectedFile);
+
+        // 1. 切換當下立刻清空記憶體狀態與畫面表格，避免殘留上一題紀錄
+        guesses = [];
+        latestWord = "";
+        msgEl.textContent = "";
+        hintBox.textContent = "載入題庫中...";
+        renderTable();
+
+        loadPuzzle(selectedFile);
       });
     } catch (err) {
       msgEl.textContent = "無法讀取題庫，請確認 puzzles 資料夾已上傳並使用伺服器開啟。";
@@ -106,26 +115,41 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function loadPuzzle(filePath) {
-    const normalizedPath = filePath.startsWith("./") ? filePath : `./${filePath}`;
-    const res = await fetch(normalizedPath);
-    currentPuzzle = await res.json();
+    try {
+      const normalizedPath = filePath.startsWith("./") ? filePath : `./${filePath}`;
+      const res = await fetch(normalizedPath);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    loadProgress(currentPuzzle.id);
-    msgEl.textContent = "";
+      const puzzleData = await res.json();
 
-    hintBox.innerHTML = `
-    本題線索：最接近的第 1 名相似度為 <strong>${currentPuzzle.top1_score}%</strong>，
-    第 10 名為 <strong>${currentPuzzle.top10_score}%</strong>，
-    第 1000 名門檻為 <strong>${currentPuzzle.top1000_score}%</strong>。
-  `;
+      // 2. 防止快速連點切換關卡時，舊請求較晚回來蓋掉目前選中的關卡
+      if (selectEl && selectEl.value !== filePath) return;
 
-    const solvedRecord = guesses.find((g) => g.rank === 0);
-    if (solvedRecord) {
-      msgEl.style.color = "#198754";
-      msgEl.textContent = `🎉 本題已破關！答案是 "${solvedRecord.word}"（共猜了 ${guesses.length} 次）。`;
+      currentPuzzle = puzzleData;
+
+      // 3. 讀取該題本地存檔（無存檔時會自動將 guesses 設為 []）
+      loadProgress(currentPuzzle.id);
+      msgEl.textContent = "";
+
+      hintBox.innerHTML = `
+        本題線索：最接近的第 1 名相似度為 <strong>${currentPuzzle.top1_score}%</strong>，
+        第 10 名為 <strong>${currentPuzzle.top10_score}%</strong>，
+        第 1000 名門檻為 <strong>${currentPuzzle.top1000_score}%</strong>。
+      `;
+
+      const solvedRecord = guesses.find((g) => g.rank === 0);
+      if (solvedRecord) {
+        msgEl.style.color = "#198754";
+        msgEl.textContent = `🎉 本題已破關！答案是 "${solvedRecord.word}"（共猜了 ${guesses.length} 次）。`;
+      }
+
+      // 4. 立即重繪表格（若該題有歷史紀錄會立刻顯示，沒紀錄則維持空白）
+      renderTable();
+    } catch (err) {
+      console.error("載入題目失敗：", err);
+      msgEl.style.color = "#dc3545";
+      msgEl.textContent = "此關卡題庫載入失敗，請確認檔案路徑是否正確。";
     }
-
-    renderTable();
   }
 
   function handleGuess() {
@@ -208,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
         rankDisplay = "距離很遠 (5000名外)";
       }
 
-      const scoreText = item.rank <= 5000 ? `${item.score.toFixed(2)}%` : "冷門 / 遠離";
+      const scoreText = item.rank <= 5000 ? `${item.score.toFixed(2)}%` : "--";
 
       tr.innerHTML = `
         <td>${item.order}</td>
