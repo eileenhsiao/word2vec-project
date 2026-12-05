@@ -145,7 +145,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // 4. 立即重繪表格（若該題有歷史紀錄會立刻顯示，沒紀錄則維持空白）
       renderTable();
-    } 
+    } catch (err) {
+      console.error("載入題目失敗：", err);
+      msgEl.style.color = "#a5a5a5";
+      msgEl.textContent = "此關卡題庫載入失敗，請確認檔案路徑是否正確。";
+    }
   }
 
   function handleGuess() {
