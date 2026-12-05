@@ -152,12 +152,13 @@ document.addEventListener("DOMContentLoaded", () => {
     let score = 0;
     let rank = null;
 
-    if (record && record[1] <= 1000) {
+    // 判定是否在前 5000 名內
+    if (record && record[1] <= 5000) {
       score = record[0];
       rank = record[1];
     } else {
       score = 0;
-      rank = 1001; // 1000 名以外
+      rank = 5001; // 5000 名以外
     }
 
     latestWord = word;
@@ -191,20 +192,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (item.word === latestWord) tr.classList.add("latest-guess");
 
       let rankDisplay = "";
-      let barPercent = 0;
+      let barHtml = "";
 
       if (item.rank === 0) {
         rankDisplay = "🎉 正確答案！";
-        barPercent = 100;
+        barHtml = `<div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>`;
       } else if (item.rank <= 1000) {
         rankDisplay = `第 ${item.rank} 名 / 1000`;
-        barPercent = Math.max(5, Math.round(((1000 - item.rank) / 1000) * 100));
+        const barPercent = Math.max(5, Math.round(((1000 - item.rank) / 1000) * 100));
+        barHtml = `<div class="bar-bg"><div class="bar-fill" style="width: ${barPercent}%;"></div></div>`;
       } else if (item.rank <= 5000) {
+        // 1001 ~ 5000 名：只顯示排名文字，不產生 barHtml
         rankDisplay = `第 ${item.rank} 名 / 5000`;
-        barPercent = Math.max(5, Math.round(((5000 - item.rank) / 5000) * 100));
       } else {
         rankDisplay = "距離很遠 (5000名外)";
-        barPercent = 0;
       }
 
       const scoreText = item.rank <= 5000 ? `${item.score.toFixed(2)}%` : "冷門 / 遠離";
@@ -214,8 +215,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <td><strong>${item.word}</strong></td>
         <td>${scoreText}</td>
         <td>
-          <div style="font-size: 0.82rem; margin-bottom: 4px;">${rankDisplay}</div>
-          <div class="bar-bg"><div class="bar-fill" style="width: ${barPercent}%;"></div></div>
+          <div style="font-size: 0.82rem; ${barHtml ? "margin-bottom: 4px;" : ""}">${rankDisplay}</div>
+          ${barHtml}
         </td>
       `;
       listEl.appendChild(tr);
@@ -234,16 +235,17 @@ document.addEventListener("DOMContentLoaded", () => {
         currentOption.textContent = `第 ${currentPuzzle.id} 題 `;
         renderTable();
       }
-      if (giveupBtn) {
-        giveupBtn.addEventListener("click", () => {
-          if (!currentPuzzle) return;
-          if (confirm("確定要放棄並直接查看本題答案嗎？")) {
-            msgEl.style.color = "#0d6efd";
-            msgEl.textContent = `本題的正確答案是：「${currentPuzzle.target}」`;
-          }
-        });
-      }
     });
+
+    if (giveupBtn) {
+      giveupBtn.addEventListener("click", () => {
+        if (!currentPuzzle) return;
+        if (confirm("確定要放棄並直接查看本題答案嗎？")) {
+          msgEl.style.color = "#0d6efd";
+          msgEl.textContent = `本題的正確答案是：「${currentPuzzle.target}」`;
+        }
+      });
+    }
 
     btnEl.addEventListener("click", handleGuess);
     inputEl.addEventListener("keypress", (e) => {
