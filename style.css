@@ -624,6 +624,18 @@ body {
   .indent-level-1, .indent-level-2 { 
     padding-left: 16px; 
   }
+
+  .collapsible-content {
+    padding: 14px 16px;
+  }
+
+  .rule-list-roman {
+    padding-left: 20px;
+  }
+
+  .collapsible-content .indent-level-1 {
+    padding-left: 16px;
+  }
 }
 
 
@@ -640,64 +652,78 @@ body {
     border: 0;
   }
 
-  .collapsible-box {
-    margin: 20px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: #fafafa;
-    overflow: hidden;
-  }
-
-  .collapsible-box summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 14px 20px;
-    font-size: 1.25rem;
-    font-weight: bold;
-    text-align: center;
-    background-color: #f2f2f2;
-    transition: background-color 0.2s ease;
-    user-select: none;
-  }
-
-  .collapsible-box summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .collapsible-box summary:hover {
-    background-color: #e8e8e8;
-  }
-
-  .collapsible-box .arrow {
-    display: inline-block;
-    margin-left: 8px;
-    transition: transform 0.25s ease;
-  }
-
-  .collapsible-box[open] .arrow {
-    transform: rotate(180deg);
-  }
-
   .collapsible-content {
-    padding: 18px 24px;
-    line-height: 1.7;
-    background-color: #ffffff;
-    border-top: 1px solid #ddd;
-    text-align: left; /* 確保內容強制靠左對齊，不被外層容器的置中影響 */
-  }
+  padding: 18px 24px;
+  line-height: 1.75;
+  background-color: #ffffff;
+  border-top: 1px solid #ddd;
+  text-align: left;
+}
 
-  .collapsible-content ul {
-    padding-left: 22px;
-    margin: 8px 0;
-    list-style-position: outside; /* 確保項目符號在文字左側外部 */
-  }
+.collapsible-content hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 14px 0;
+}
 
-  /* 針對第二層子清單（空心圓圈 ◦）調整縮排與間距 */
-  .collapsible-content ul ul {
-    padding-left: 20px;
-    margin-top: 6px;
-    list-style-type: circle;
-  }
+/* ==================== 遊戲介紹：三層巢狀編號對齊 ==================== */
+/* 第一層：1. 2. 3. */
+.rule-list-main {
+  list-style-type: decimal;
+  padding-left: 22px;
+  margin: 0;
+}
+
+.rule-list-main > li {
+  margin-bottom: 4px;
+}
+
+/* 第二層：I. II. III. */
+.rule-list-roman {
+  list-style-type: upper-roman;
+  padding-left: 26px;
+  margin-top: 6px;
+}
+
+.rule-list-roman > li {
+  margin-bottom: 6px;
+}
+
+/* 第三層：a. b. */
+.rule-list-alpha {
+  list-style-type: lower-alpha;
+  padding-left: 22px;
+  margin-top: 6px;
+}
+
+.rule-list-alpha > li {
+  margin-bottom: 4px;
+}
+
+/* ==================== 補充資訊與策略：標題與縮排對齊 ==================== */
+.strategy-title {
+  margin-bottom: 6px;
+}
+
+/* 若前面已有定義過 .indent-level-1 可共用，這裡確保內部段落無多餘下邊距 */
+.collapsible-content .indent-level-1 {
+  padding-left: 28px;
+}
+
+.collapsible-content .indent-level-1 p {
+  margin-bottom: 0;
+}
+
+/* 獨立項目列表（語義距離、語境共生、關係結構） */
+.strategy-bullet-list {
+  list-style-type: disc;
+  padding-left: 22px;
+  margin: 4px 0;
+}
+
+.strategy-bullet-list li {
+  margin-bottom: 6px;
+}
 
   .collapsible-content li {
     margin-bottom: 8px;
