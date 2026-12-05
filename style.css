@@ -192,6 +192,61 @@ body {
   min-height: 220px;
 }
 
+/* ==================== 演算法介紹文章層級縮排排版（無邊框） ==================== */
+.article-content {
+  text-align: left;
+  line-height: 1.75;
+}
+
+.article-content h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.article-content h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 16px 0 8px;
+  color: var(--text-main);
+}
+
+.article-content hr {
+  border: none;
+  border-top: 1px solid #cccccc;
+  margin: 24px 0;
+}
+
+.article-content p {
+  margin-bottom: 8px;
+}
+
+/* 第一層縮排（對應紅框層級） */
+.indent-level-1 {
+  padding-left: 28px;
+}
+
+/* 第二層縮排（對應藍框層級） */
+.indent-level-2 {
+  padding-left: 28px;
+}
+
+/* 數字列表與項目符號自動懸掛對齊（換行時對齊文字而非數字） */
+.custom-list {
+  padding-left: 24px;
+  margin-top: 6px;
+}
+
+.custom-list li {
+  margin-bottom: 6px;
+}
+
+.bullet-list {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
 /* ==================== 雙欄分割區塊（含中央垂直分隔線） ==================== */
 .split-section {
   padding: 0;
@@ -566,7 +621,13 @@ body {
     padding: 14px;
   }
 
-  .yt-embed {
+  .indent-level-1, .indent-level-2 { 
+    padding-left: 16px; 
+  }
+}
+
+
+.yt-embed {
     position: relative;
     aspect-ratio: 16 / 9;
     max-width: none;
@@ -652,4 +713,3 @@ body {
     text-decoration: underline; /* 滑鼠移過去時才顯示底線 */
     color: #000915;             /* 滑鼠移過去時變顏色 */
   }
-}
