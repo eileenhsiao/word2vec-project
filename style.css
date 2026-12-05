@@ -259,6 +259,7 @@ body {
 .video-frame {
   min-height: 190px;
   gap: 10px;
+  text-align: center;
   align-items: center;
   justify-content: center;
 }
@@ -625,5 +626,16 @@ body {
 
   .collapsible-content li {
     margin-bottom: 8px;
+  }
+
+  .footer-links a {
+    color: #0066cc;          /* 設定連結顏色 */
+    text-decoration: none;   /* 移除預設底線 */
+    margin: 0 4px;           /* 稍微增加文字與分隔線的左右間距 */
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline; /* 滑鼠移過去時才顯示底線 */
+    color: #004499;             /* 滑鼠移過去時顏色變深 */
   }
 }
