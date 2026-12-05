@@ -561,6 +561,7 @@ body {
     height: 100%;
     border: 0;
   }
+
   .collapsible-box {
     margin: 20px 0;
     border: 1px solid #ddd;
@@ -570,7 +571,7 @@ body {
   }
 
   .collapsible-box summary {
-    list-style: none; /* 隱藏瀏覽器預設的三角形 */
+    list-style: none;
     cursor: pointer;
     padding: 14px 20px;
     font-size: 1.25rem;
@@ -581,7 +582,6 @@ body {
     user-select: none;
   }
 
-  /* 針對 Safari 隱藏預設箭頭 */
   .collapsible-box summary::-webkit-details-marker {
     display: none;
   }
@@ -590,14 +590,12 @@ body {
     background-color: #e8e8e8;
   }
 
-  /* 自訂小箭頭樣式與旋轉動畫 */
   .collapsible-box .arrow {
     display: inline-block;
     margin-left: 8px;
     transition: transform 0.25s ease;
   }
 
-  /* 展開時讓箭頭旋轉 180 度 */
   .collapsible-box[open] .arrow {
     transform: rotate(180deg);
   }
@@ -607,11 +605,20 @@ body {
     line-height: 1.7;
     background-color: #ffffff;
     border-top: 1px solid #ddd;
+    text-align: left; /* 確保內容強制靠左對齊，不被外層容器的置中影響 */
   }
 
   .collapsible-content ul {
     padding-left: 22px;
     margin: 8px 0;
+    list-style-position: outside; /* 確保項目符號在文字左側外部 */
+  }
+
+  /* 針對第二層子清單（空心圓圈 ◦）調整縮排與間距 */
+  .collapsible-content ul ul {
+    padding-left: 20px;
+    margin-top: 6px;
+    list-style-type: circle;
   }
 
   .collapsible-content li {
