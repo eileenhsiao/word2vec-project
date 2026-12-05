@@ -259,6 +259,8 @@ body {
 .video-frame {
   min-height: 190px;
   gap: 10px;
+  align-items: center;
+  justify-content: center;
 }
 
 .play-icon {
