@@ -297,21 +297,32 @@ body {
   gap: 14px;
 }
 
-.chat-bubble {
-  flex: 1;
-  min-height: 76px;
-  align-items: flex-start;
-  padding: 14px 18px;
+/* 右側提問整組靠右對齊 */
+.chat-right {
+  justify-content: flex-end;
+  text-align: left;
 }
 
+/* 左側 AI 回覆整組靠左對齊 */
+.chat-left {
+  justify-content: flex-start;
+  text-align: left;
+}
 
+/* 氣泡依文字長度與換行自動縮放 */
+.chat-bubble {
+  width: fit-content;
+  max-width: 78%;
+  min-height: auto;
+  padding: 12px 16px;
+  word-break: break-word;
+}
 
 .chat-avatar {
   width: 44px;
   height: 44px;
   border-radius: 50%;
   border: none;
-  /* 保留黑框輪廓，若不想要外框可改為 none */
   overflow: hidden;
   padding: 0;
   flex-shrink: 0;
