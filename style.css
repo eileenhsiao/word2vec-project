@@ -1,11 +1,11 @@
 /* ==================== 基礎重置與變數 ==================== */
 :root {
   --bg-page: #ffffff;
-  --bg-nav: #e6e6e6;
-  --text-main: #111111;
-  --text-muted: #555555;
+  --bg-nav: #8787b6;
+  --text-main: #101029;
+  --text-muted: #8787b6;
   --border-black: #000000;
-  --divider-color: #999999;
+  --divider-color: #8787b6;
   --nav-height: 60px;
   --container-max: 1200px;
 }
@@ -96,7 +96,7 @@ body {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -129,7 +129,7 @@ body {
 .hero-title-box {
   max-width: 760px;
   margin: 0 auto 20px;
-  padding: 28px 24px;
+  padding: 10px 24px;
 }
 
 .hero-title-box h1 {
@@ -182,7 +182,7 @@ body {
 }
 
 .nav-card:hover {
-  background-color: #f4f4f4;
+  background-color: #8787b6;
   transform: translateY(-2px);
 }
 
@@ -375,10 +375,12 @@ body {
 /* ==================== 頁尾 ==================== */
 .site-footer {
   padding: 40px 0;
+  background-color: #8787b6;
 }
 
 .footer-info-box {
   min-height: 20px;
+  background-color: #8787b6;
 }
 
 /* ==================== 實際遊玩：語意猜字小遊戲樣式 ==================== */
@@ -594,7 +596,7 @@ body {
 /* 視覺配圖黑框預留區 */
 .diagram-placeholder {
   background-color: #ffffff;
-  border: 2px solid var(--border-black);
+  border: 2px solid var(--text-muted);
   padding: 18px 20px;
   margin-top: 16px;
   color: var(--text-main);
@@ -981,7 +983,7 @@ body {
 }
 
 .collapsible-box summary:hover {
-  background-color: #e8e8e8;
+  background-color: #8787b6;
 }
 
 .collapsible-content {
