@@ -93,9 +93,8 @@
             <h4>訓練使用架構、模型</h4>
             <div class="indent-level-2">
               <ol class="custom-list">
-                <li>類神經網路：處理字詞前必須要轉換成one-hot格式，並可以將其接上全連接層</li>
-                <li>CBOW：給定上下文單詞，預測目標單詞</li>
-                <li>Skip-gram：給定目標單詞，預測上下文單詞</li>
+                <li>CBOW：給定上下文單詞，預測目標單詞。</li>
+                <li>Skip-gram：給定目標單詞，預測上下文單詞。</li>
               </ol>
             </div>
 
@@ -111,7 +110,7 @@
           <div class="indent-level-1">
             <ul class="custom-list bullet-list">
               <li>影音與購物推薦</li>
-              <li>更聰明的搜尋引擎</li>
+              <li>搜尋引擎</li>
               <li>手機輸入法聯想</li>
             </ul>
           </div>
@@ -172,9 +171,144 @@
     <section id="visualization" class="content-section border-top">
       <div class="container">
         <h2 class="section-title">視覺化說明</h2>
-        <!-- [灰色區塊標示 6] 視覺化展示大區塊 -->
-        <div class="placeholder-box box-large">
-          <p class="placeholder-hint">[視覺化說明區：可放入詞向量空間投影圖、餘弦相似度圖表或互動 Canvas]</p>
+
+        <div class="w2v-section">
+          <!-- 卡片 1：為什麼需要 Word2Vec -->
+          <div class="w2v-card">
+            <h3>1. 為什麼需要 Word2Vec？從「One-Hot」到「詞向量」</h3>
+            <p>
+              在 Word2Vec 出現前，電腦常用 <strong>One-Hot Encoding（獨熱編碼）</strong> 來表示單字——假設字典有 10,000 個字，每個字就是一個長度
+              10,000、只有一個位置是 <code>1</code>（其餘皆為 <code>0</code>）的向量。
+            </p>
+            <ul class="w2v-list">
+              <li><strong>維度災難：</strong>字典越大，向量就越長且充滿無意義的 <code>0</code>。</li>
+              <li><strong>語意鴻溝：</strong>在數學上，「貓」和「狗」的向量內積為 0，「貓」和「冰箱」的內積也是 0，電腦完全看不出貓跟狗比較像。</li>
+            </ul>
+            <p>
+              <strong>Word2Vec 的解法：</strong>將每個詞壓縮成低維度（例如 100～300 維）的密集實數向量（Word
+              Embedding），並根據語言學的<strong>分布假說（Distributional Hypothesis）</strong>——「經常出現在相似上下文的詞，語意一定相近」來訓練座標。
+            </p>
+
+            <!-- [黑框圖片預留區 1] -->
+            <div class="diagram-placeholder">
+              <strong>🖼️ 建議配圖 1：【One-Hot 編碼 vs. Word2Vec 向量空間對比圖】</strong>
+              <p>左側畫出稀疏的 0/1 矩陣（例如：貓 = [1,0,0,0]、狗 = [0,1,0,0]、汽車 = [0,0,1,0]），標註「彼此垂直、無關聯」；右側畫出一個 2D/3D
+                座標系，把「貓、狗、兔子」畫在左下角聚成一團，把「汽車、公車、火車」畫在右上角聚成另一團，用虛線標示「語意相近 = 空間距離近」。</p>
+            </div>
+          </div>
+
+          <!-- 卡片 2：CBOW vs Skip-gram -->
+          <div class="w2v-card">
+            <h3>2. 兩大訓練架構：CBOW 與 Skip-gram</h3>
+            <p>
+              Word2Vec 透過一個簡單的<strong>三層類神經網路（輸入層 → 投影層 → 輸出層）</strong>玩「克漏字填空」來學習詞向量，主要分為兩種相反的訓練模式：
+            </p>
+
+            <div class="model-grid">
+              <div class="model-box">
+                <span class="badge">看旁邊，猜中間</span>
+                <h4>CBOW（Continuous Bag-of-Words）</h4>
+                <p><strong>運作方式：</strong>拿目標詞前後的「上下文單詞」作為輸入，預測中間挖空的「目標詞」。</p>
+                <p><strong>範例：</strong>輸入 <code>["我", "早上", "喝", "冰", "___","配", "蛋餅"]</code> → 預測中間詞是 <strong>「豆漿」</strong>。
+                </p>
+                <p><strong>特色：</strong>將所有上下文向量平均後一起預測，<strong>訓練速度快</strong>，對常見詞彙的表現非常穩定。</p>
+              </div>
+
+              <div class="model-box">
+                <span class="badge">看中間，猜旁邊</span>
+                <h4>Skip-gram</h4>
+                <p><strong>運作方式：</strong>只拿中間的「目標詞」作為輸入，反過來預測它周圍可能出現的「上下文單詞」。</p>
+                <p><strong>範例：</strong>輸入 <strong>「投籃」</strong> → 預測周圍會出現 <code>["籃球", "三分線", "裁判", "得分"]</code>。</p>
+                <p><strong>特色：</strong>每個詞都要單獨配對預測多次，計算量較大，但<strong>對生僻字（低頻詞）與細膩語意的捕捉效果更好</strong>。</p>
+              </div>
+            </div>
+
+            <!-- [黑框圖片預留區 2] -->
+            <div class="diagram-placeholder">
+              <strong>🖼️ 建議配圖 2：【CBOW 與 Skip-gram 神經網路架構並排圖】</strong>
+              <p>
+                畫面分為左右兩半：<br />
+                • <strong>左半邊（CBOW）：</strong>上方有 4 個輸入框 <code>w(t-2), w(t-1), w(t+1), w(t+2)</code> → 箭頭匯聚到中間的「投影層（SUM /
+                平均）」 → 向下輸出 1 個目標詞 <code>w(t)</code>。<br />
+                • <strong>右半邊（Skip-gram）：</strong>上方只有 1 個輸入框 <code>w(t)</code> → 進入中間「投影層」 → 向下發散出 4 個輸出框
+                <code>w(t-2), w(t-1), w(t+1), w(t+2)</code>。
+              </p>
+            </div>
+
+            <div class="w2v-table-wrap">
+              <table class="w2v-table">
+                <thead>
+                  <tr>
+                    <th>比較項目</th>
+                    <th>CBOW</th>
+                    <th>Skip-gram</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>輸入與輸出</strong></td>
+                    <td>輸入上下文 → 輸出目標詞</td>
+                    <td>輸入目標詞 → 輸出上下文</td>
+                  </tr>
+                  <tr>
+                    <td><strong>訓練速度</strong></td>
+                    <td>較快（上下文平均後只更新一次）</td>
+                    <td>較慢（每個上下文組合都要更新權重）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>低頻詞表現</strong></td>
+                    <td>較弱（容易被高頻詞平均稀釋）</td>
+                    <td><strong>較佳</strong>（能為罕見詞建立精準向量）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>適用場景</strong></td>
+                    <td>語料庫極大、追求訓練效率時</td>
+                    <td>需要精準捕捉冷門詞彙與細微語意時</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 卡片 3：2013 NeurIPS 論文的關鍵改良 -->
+          <div class="w2v-card">
+            <h3>3. 讓模型又快又準的三大關鍵（2013 論文核心）</h3>
+            <p>
+              如果字典有 100 萬個字，每次預測都要計算所有字的機率（Softmax）會慢到無法訓練。Mikolov 等人在 2013 年的論文中提出了三項重要改良：
+            </p>
+            <ul class="w2v-list">
+              <li><strong>負採樣（Negative Sampling）：</strong>每次更新權重時，不計算全部 100 萬個字，而是只挑出「1 個正確答案（正樣本）」和隨機抽樣「5～20
+                個無關的錯誤單字（負樣本）」來做二元分類，大幅提升訓練速度。</li>
+              <li><strong>高頻詞降採樣（Subsampling）：</strong>像英文的 <code>"the"、"a"、"in"</code> 或中文的 <code>「的」、「了」</code>
+                出現太頻繁但資訊量極低。模型會依機率隨機丟棄這些高頻詞，讓訓練更聚焦在有意義的實詞上。</li>
+              <li><strong>詞組識別（Phrase Representation）：</strong>將經常一起出現的字詞綁定成單一詞彙（例如將 <code>"New"</code> +
+                <code>"York"</code> 合併為 <code>"New_York"</code>），避免拆開後語意失真。</li>
+            </ul>
+          </div>
+
+          <!-- 卡片 4：向量空間運算與相似度 -->
+          <div class="w2v-card">
+            <h3>4. 向量空間的語意魔法：餘弦相似度與詞彙加減</h3>
+            <p>
+              訓練完成後，我們會丟掉輸出層，只保留中間的「權重矩陣」作為每個字的座標。透過計算兩個向量之間的夾角（<strong>餘弦相似度 Cosine
+                Similarity</strong>），就能量化詞彙的相關程度（這也是《隱藏單字》遊戲中計算相似度的基礎概念之一）：
+            </p>
+            <ul class="w2v-list">
+              <li><strong>方向越一致（夾角越小）：</strong>相似度越接近 <code>1</code>（100%）。</li>
+              <li><strong>關係結構平移：</strong>向量之間甚至具備線性加減能力，最經典的例子就是
+                <code>Vector("國王") - Vector("男人") + Vector("女人") ≈ Vector("皇后")</code>。</li>
+            </ul>
+
+            <!-- [黑框圖片預留區 3] -->
+            <div class="diagram-placeholder">
+              <strong>🖼️ 建議配圖 3：【向量空間平行四邊形平移圖】</strong>
+              <p>
+                在 2D 座標平面上畫出兩組平行箭頭：<br />
+                • 左側「男人 → 國王」的向量箭頭，與右側「女人 → 皇后」的向量箭頭<strong>長度相等、方向完全平行</strong>。<br />
+                • 另一組可畫出「台灣 → 台北」平行於「韓國 → 首爾」，視覺化呈現 AI 如何學會「性別」與「首都」這類抽象關係結構。
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -374,9 +508,10 @@
       <div class="text-center footer-info-box">
         <p class="footer-links">
           present by 數位四甲 111219026 蕭郁穎 ｜
-          <a href="https://hackmd.io/@gUlR9DP6TmuMFk8cwIvoQQ/SJ_oZyuDA
-" target="_ref1" rel="noopener noreferrer">參考資料1</a> ｜
-          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref2" rel="noopener noreferrer">參考資料2</a>
+          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref1" rel="noopener noreferrer">參考資料1</a>
+          ｜
+          <a href="https://hackmd.io/community/@france5289/Word2Vec_1?utm_source=community&utm_medium=rec"
+            target="_ref2" rel="noopener noreferrer">參考資料2</a>
         </p>
       </div>
     </div>

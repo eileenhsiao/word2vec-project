@@ -31,7 +31,8 @@ body {
 
 /* ==================== 灰色區塊黑框標示樣式 ==================== */
 .placeholder-box {
-  border: 2px solid var(--divider-color);/*最後改none*/
+  border: 2px solid var(--divider-color);
+  /*最後改none*/
   background-color: #ffffff;
   padding: 20px;
   display: flex;
@@ -342,6 +343,7 @@ body {
 .footer-info-box {
   min-height: 20px;
 }
+
 /* ==================== 實際遊玩：語意猜字小遊戲樣式 ==================== */
 .semantle-app {
   border: 2px solid var(--border-black);
@@ -499,6 +501,141 @@ body {
   background: #198754;
   transition: width 0.3s ease;
 }
+
+/* ==================== 區塊三：視覺化說明圖解卡片樣式 ==================== */
+.w2v-section {
+  width: 100%;
+  color: var(--text-main);
+  line-height: 1.75;
+  text-align: left;
+}
+
+.w2v-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.w2v-card:last-child {
+  margin-bottom: 0;
+}
+
+.w2v-card h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #1a1a1a;
+  border-left: 4px solid #4a90e2;
+  padding-left: 12px;
+  font-size: 1.25rem;
+}
+
+.w2v-card p {
+  margin-bottom: 10px;
+}
+
+.w2v-card code {
+  background-color: #f1f3f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+
+.w2v-list {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin: 10px 0 14px;
+}
+
+.w2v-list li {
+  margin-bottom: 6px;
+}
+
+/* 視覺配圖黑框預留區 */
+.diagram-placeholder {
+  background-color: #ffffff;
+  border: 2px solid var(--border-black);
+  padding: 18px 20px;
+  margin-top: 16px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.diagram-placeholder strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.diagram-placeholder p {
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+/* 雙欄比較卡片（CBOW vs Skip-gram） */
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.model-box {
+  background: #fafafa;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.model-box h4 {
+  margin: 0 0 10px 0;
+  color: #0056b3;
+  font-size: 1.1rem;
+}
+
+.model-box p:last-child {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  background: #e1ecf4;
+  color: #2c5877;
+  font-size: 0.8rem;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* 比較表格與響應式捲動外框 */
+.w2v-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.w2v-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.w2v-table th,
+.w2v-table td {
+  border: 1px solid #dddddd;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.w2v-table th {
+  background-color: #f2f4f7;
+  font-weight: bold;
+}
+
 /* ==================== 斷點 1：720px（平板螢幕） ==================== */
 @media (max-width: 720px) {
 
@@ -547,6 +684,10 @@ body {
 
   .box-tall {
     min-height: 300px;
+  }
+  
+  .model-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -621,8 +762,9 @@ body {
     padding: 14px;
   }
 
-  .indent-level-1, .indent-level-2 { 
-    padding-left: 16px; 
+  .indent-level-1,
+  .indent-level-2 {
+    padding-left: 16px;
   }
 
   .collapsible-content {
@@ -636,51 +778,70 @@ body {
   .collapsible-content .indent-level-1 {
     padding-left: 16px;
   }
+
+  .w2v-card {
+    padding: 16px 14px;
+  }
+
+  .w2v-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .diagram-placeholder {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+  }
+
+  .w2v-table th,
+  .w2v-table td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
 }
 
 
 .yt-embed {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    max-width: none;
-  }
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: none;
+}
 
-  .yt-embed iframe {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
+.yt-embed iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 
 .collapsible-box {
-    margin: 20px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: #fafafa;
-    overflow: hidden;
-  }
+  margin: 20px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+  overflow: hidden;
+}
 
-  .collapsible-box summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 14px 20px;
-    font-size: 1.25rem;
-    font-weight: bold;
-    text-align: center;
-    background-color: #f2f2f2;
-    transition: background-color 0.2s ease;
-    user-select: none;
-  }
+.collapsible-box summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 20px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  background-color: #f2f2f2;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
 
-  .collapsible-box summary::-webkit-details-marker {
-    display: none;
-  }
+.collapsible-box summary::-webkit-details-marker {
+  display: none;
+}
 
-  .collapsible-box summary:hover {
-    background-color: #e8e8e8;
-  }
+.collapsible-box summary:hover {
+  background-color: #e8e8e8;
+}
 
-  .collapsible-content {
+.collapsible-content {
   padding: 18px 24px;
   line-height: 1.75;
   background-color: #ffffff;
@@ -702,7 +863,7 @@ body {
   margin: 0;
 }
 
-.rule-list-main > li {
+.rule-list-main>li {
   margin-bottom: 4px;
 }
 
@@ -713,7 +874,7 @@ body {
   margin-top: 6px;
 }
 
-.rule-list-roman > li {
+.rule-list-roman>li {
   margin-bottom: 6px;
 }
 
@@ -724,7 +885,7 @@ body {
   margin-top: 6px;
 }
 
-.rule-list-alpha > li {
+.rule-list-alpha>li {
   margin-bottom: 4px;
 }
 
@@ -753,17 +914,22 @@ body {
   margin-bottom: 6px;
 }
 
-  .collapsible-content li {
-    margin-bottom: 8px;
-  }
+.collapsible-content li {
+  margin-bottom: 8px;
+}
 
-  .footer-links a {
-    color: #002851;          /* 設定連結顏色 */
-    text-decoration: none;   /* 移除預設底線 */
-    margin: 0 4px;           /* 稍微增加文字與分隔線的左右間距 */
-  }
+.footer-links a {
+  color: #002851;
+  /* 設定連結顏色 */
+  text-decoration: none;
+  /* 移除預設底線 */
+  margin: 0 4px;
+  /* 稍微增加文字與分隔線的左右間距 */
+}
 
-  .footer-links a:hover {
-    text-decoration: underline; /* 滑鼠移過去時才顯示底線 */
-    color: #000915;             /* 滑鼠移過去時變顏色 */
-  }
+.footer-links a:hover {
+  text-decoration: underline;
+  /* 滑鼠移過去時才顯示底線 */
+  color: #000915;
+  /* 滑鼠移過去時變顏色 */
+}
