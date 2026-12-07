@@ -440,13 +440,11 @@
         <div class="split-col">
           <h2 class="section-title">查證與修正</h2>
           <!-- [灰色區塊標示 5] 查證與修正內容框 -->
-          <div class="placeholder-box box-tall">
+          <div class="placeholder-box box-tall verify-box">
             <h3>第二個問題的查證</h3>
-            <p>
-              Word2Vec論文[2.1,2.2,2.3]
-            </p>
-            <br/>
-            <img src="assets\verify_2.png">
+            <p>Word2Vec論文[2.1,2.2,2.3]</p>
+            <img src="./assets/verify_2.png" alt="Word2Vec論文查證截圖" class="zoomable-img" title="點擊放大檢視" />
+            <span class="zoom-hint">🔍 點擊圖片可放大檢視細節</span>
           </div>
         </div>
       </div>
@@ -481,7 +479,12 @@
       </div>
     </div>
   </footer>
-
+  <!-- 圖片點擊放大燈箱 (Lightbox) -->
+  <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="關閉放大檢視">&times;</button>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="放大預覽圖" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
   <!-- 採用相對路徑引入 JS -->
   <script src="./script.js"></script>
 </body>

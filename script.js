@@ -278,4 +278,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initSemantle();
   }
+
+  // ==================== 圖片點擊放大燈箱 (Lightbox) ====================
+  const lightboxModal = document.getElementById("image-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  if (lightboxModal && lightboxImg) {
+    // 支援頁面上所有帶有 .zoomable-img 的圖片（包含未來在視覺化說明加入的圖）
+    document.addEventListener("click", (e) => {
+      if (e.target.classList.contains("zoomable-img")) {
+        lightboxImg.src = e.target.src;
+        lightboxCaption.textContent = e.target.alt || "";
+        lightboxModal.classList.add("active");
+        lightboxModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden"; // 鎖定背景捲動
+      }
+    });
+
+    const closeLightbox = () => {
+      lightboxModal.classList.remove("active");
+      lightboxModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    // 點擊黑色遮罩背景關閉（點擊圖片本身不關閉）
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) {
+        closeLightbox();
+      }
+    });
+
+    // 按下 Esc 鍵關閉
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightboxModal.classList.contains("active")) {
+        closeLightbox();
+      }
+    });
+  }
 });
