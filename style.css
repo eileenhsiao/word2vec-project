@@ -29,16 +29,27 @@ body {
   line-height: 1.6;
 }
 
+.box {
+  border: 2px solid var(--divider-color);
+  /*最後改none*/
+  background-color: #ffffff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
 /* ==================== 灰色區塊黑框標示樣式 ==================== */
 .placeholder-box {
-  border: none;
+  border: 2px solid var(--divider-color);
+  /*最後改none*/
   background-color: #ffffff;
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  
+  text-align: center;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
