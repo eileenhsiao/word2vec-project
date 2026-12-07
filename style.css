@@ -655,7 +655,7 @@ body {
   margin-bottom: 16px;
 }
 
-/* 確保任何尺寸的圖片（包含 2066x1122）都能完整縮放在框內且保留邊距 */
+/* 確保任何尺寸的圖片都能完整縮放在框內且保留邊距 */
 .zoomable-img {
   display: block;
   max-width: 100%;
