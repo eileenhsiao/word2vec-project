@@ -5,37 +5,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Word2Vec 介紹</title>
-  <!-- 採用相對路徑引入 CSS，確保 GitHub Pages 子目錄部署正常 -->
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 
 <body>
 
-  <!-- 頂部固定導覽列 -->
   <header class="top-navbar">
     <div class="nav-container">
-      <a href="#main" class="brand-logo">Word2Vec</a>
+      <a href="#main" class="brand-logo" style="color: #ffffff;">Word2Vec</a>
       <class="nav-info-link" >數位四甲 111219026 蕭郁穎</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero 主視覺與快速導覽卡片區 -->
     <section id="main" class="hero-section">
       <div class="container">
-        <!-- [灰色區塊標示 1] 主標題背景框 -->
         <div class="text-center hero-title-box">
           <h1>Word2Vec</h1>
         </div>
 
-        <!-- [灰色區塊標示 2] 一句話描述框 -->
         <div class="text-center hero-subtitle-box">
           <p>透過預測上下文來學習詞彙語意，並將每個單詞轉換為高維空間向量的神經網路模型。</p>
         </div>
 
-        <!-- 導覽按鈕群組：對應設計圖上排 2 格、下排 3 格 -->
+        
         <nav class="hero-nav-grid" aria-label="章節快速導覽">
-          <!-- 上排 2 格 -->
+          
           <div class="nav-row-top">
             <a href="#algo-intro" class="placeholder-box nav-card nav-text">
               <span>Word2Vec演算法介紹</span>
@@ -45,7 +41,6 @@
             </a>
           </div>
 
-          <!-- 下排 3 格 -->
           <div class="nav-row-bottom" >
             <a href="#play-and-cases" class="placeholder-box nav-card nav-text">
               <span>實際遊玩<br/>應用案例</span>
@@ -61,7 +56,7 @@
       </div>
     </section>
 
-    <!-- 區塊一：Word2Vec演算法介紹 -->
+    <!-- Word2Vec演算法介紹 -->
     <section id="algo-intro" class="content-section border-top">
       <div class="container">
         <h2 class="section-title text-center">Word2Vec演算法介紹</h2>
@@ -117,13 +112,12 @@
       </div>
     </section>
 
-    <!-- 區塊三：視覺化說明 -->
+    <!-- 視覺化說明 -->
     <section id="visualization" class="content-section border-top">
       <div class="container">
         <h2 class="section-title">視覺化說明</h2>
 
         <div class="w2v-section">
-          <!-- 卡片 1：CBOW vs Skip-gram -->
           <div class="w2v-card">
             <h3>1. 兩大訓練架構：CBOW 與 Skip-gram</h3>
             <p>
@@ -149,8 +143,6 @@
                 <p><strong>特色：</strong>每個詞都要單獨配對預測多次，計算量較大，但<strong>對生僻字（低頻詞）與細膩語意的捕捉效果更好</strong>。</p>
               </div>
             </div>
-
-            <!-- [黑框圖片預留區 2] -->
             <div class="diagram-placeholder">
               <img src="./assets/CBOW&Skipgram_compair.jpg" alt="CBOW與Skip-gram比較" class="zoomable-img" title="點擊放大檢視" />
             </div>
@@ -190,7 +182,6 @@
             </div>
           </div>
 
-          <!-- 卡片 2：2013 NeurIPS 論文的關鍵改良 -->
           <div class="w2v-card">
             <h3>2. 讓模型又快又準的三大關鍵</h3>
             <p>
@@ -209,13 +200,12 @@
       </div>
     </section>
 
-    <!-- 區塊四：雙欄設計（左：實際遊玩 / 右：應用案例） -->
     <section id="play-and-cases" class="content-section border-top split-section">
       <div class="container split-grid">
-        <!-- 左欄：實際遊玩 -->
+        <!-- 實際遊玩 -->
         <div class="split-col">
           <h2 class="section-title text-center">實際遊玩</h2>
-          <!-- 語意猜字互動遊戲區 -->
+
           <div class="semantle-app">
             <div class="semantle-header">
               <h3>語意猜字</h3>
@@ -253,16 +243,15 @@
           <p style="color: #999999; size: 3px; text-align: right;">*此區塊有參考「Semantle」</p>
         </div>
 
-        <!-- 右欄：應用案例 -->
+        <!-- 應用案例 -->
         <div class="split-col">
           <h2 class="section-title text-center">應用案例</h2>
           <div class="case-stack">
-            <!-- [灰色區塊標示 8] 應用案例上方標題/簡介條 -->
+            
             <div class="case-header-bar">
               <p class="text-center">魔鬼的計謀3：<strong>Hidden Word</strong></p>
             </div>
 
-            <!-- 設計圖中原本即為黑框的影音播放器區塊 -->
             <div class="video-frame">
               <iframe class="yt-embed" src="https://www.youtube.com/embed/22wsqzDpnrE?si=DfgI_Xf9LyR0Wi4R"
                 title="YouTube"
@@ -271,12 +260,11 @@
               </iframe>
             </div>
 
-            <!-- [灰色區塊標示 9] 應用案例下方說明框 -->
             <div class="case-desc-box">
               <p class="">其實選擇Word2Vec的原因就是因為最近看了魔鬼的計謀3之後覺得Hidden
                 Word這個遊戲很有趣。<br>在玩家給出提示詞時，也在想它是如何計算相似度。明明有些單詞在我們腦中是高相關，但AI計算出來的相似度卻不高，或著明明是反義詞卻也可以產生高相似度。</p>
               <br>
-              <!-- 1. 遊戲介紹（可展開/收起） -->
+              <!-- 1. 遊戲介紹 -->
               <details class="collapsible-box">
                 <summary>遊戲介紹▾</summary>
                 <div class="collapsible-content">
@@ -323,7 +311,7 @@
                 </div>
               </details>
 
-              <!-- 2. 補充資訊與策略（可展開/收起） -->
+              <!-- 2. 補充資訊與策略 -->
               <details class="collapsible-box">
                 <summary>補充資訊與策略▾</summary>
                 <div class="collapsible-content">
@@ -386,16 +374,15 @@
       </div>
     </section>
 
-    <!-- 區塊二：雙欄設計（左：AI輔助學習紀錄 / 右：查證與修正） -->
     <section id="ai-record-verify" class="content-section border-top split-section">
       <div class="container split-grid">
-        <!-- 左欄：AI輔助學習紀錄 -->
+        <!-- AI輔助學習紀錄 -->
         <div class="split-col">
           <h2 class="section-title">AI輔助學習紀錄</h2>
           <p style="color: #555555;">*以下詳細回答都集中整理在視覺化說明區塊</p>
           <br/>
           <div class="chat-list">
-            <!-- 對話 1 -->
+            
             <div class="chat-item chat-right">
               <div class="box chat-bubble">
                 <p style="text-align: right;">CBOW與Skip-gram的比較</p>
@@ -404,7 +391,7 @@
                 <img src="./assets/user_avatar.jpg"/>
               </div>
             </div>
-            <!-- 對話 2 -->
+            
             <div class="chat-item chat-left">
               <div class="chat-avatar">
                 <img src="./assets/ai_avatar.jpg"/>
@@ -414,7 +401,6 @@
               </div>
             </div>
 
-            <!-- 對話 3 -->
             <div class="chat-item chat-right">
               <div class="box chat-bubble">
                 <p style="text-align: right;">Word2Vec是怎麼知道預測結果的對錯？</p>
@@ -424,7 +410,6 @@
               </div>
             </div>
 
-            <!-- 對話 4 -->
             <div class="chat-item chat-left">
               <div class="chat-avatar">
                 <img src="./assets/ai_avatar.jpg" alt="AI頭像" />
@@ -441,7 +426,7 @@
         </div>
         
 
-        <!-- 右欄：查證與修正 -->
+        <!-- 查證與修正 -->
         <div class="split-col">
           <h2 class="section-title">查證與修正</h2>
           <div class="box box-tall verify-box">
@@ -457,19 +442,18 @@
       </div>
     </section>
 
-    <!-- 區塊五：學習反思 -->
+    <!-- 學習反思 -->
     <section id="reflection" class="content-section border-top">
       <div class="container">
         <h2 class="section-title">學習反思</h2>
-        <!-- [灰色區塊標示 10] 學習反思內容框 -->
         <div class="box-medium">
-          <p style="text-align: left;">[學習反思區：寫下本次專題的心得、遇到的困難與未來延伸方向]</p>
+          <p style="text-align: left;">寫什麼</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 頁尾（對應右上角 my info 跳轉目標） -->
+  <!-- 頁尾 -->
   <footer id="my-info" class="site-footer border-top">
     <div class="container">
       <div class="text-center footer-info-box">
@@ -485,13 +469,12 @@
       </div>
     </div>
   </footer>
-  <!-- 圖片點擊放大燈箱 (Lightbox) -->
+
   <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">
     <button id="lightbox-close" class="lightbox-close" aria-label="關閉放大檢視">&times;</button>
     <img id="lightbox-img" class="lightbox-content" src="" alt="放大預覽圖" />
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
-  <!-- 採用相對路徑引入 JS -->
   <script src="./script.js"></script>
 </body>
 

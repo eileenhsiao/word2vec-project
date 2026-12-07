@@ -427,7 +427,7 @@ body {
 .semantle-app .reset-btn {
   padding: 6px 12px;
   font-size: 0.85rem;
-  background-color: #6c757d;
+  background-color: #8d99a3;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -435,13 +435,13 @@ body {
 }
 
 .semantle-app .reset-btn:hover {
-  background-color: #5c636a;
+  background-color: #737d85;
 }
 
 .semantle-app .giveup-btn {
   padding: 6px 12px;
   font-size: 0.85rem;
-  background-color: #c25560;
+  background-color: #e97782;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -449,7 +449,7 @@ body {
 }
 
 .semantle-app .giveup-btn:hover {
-  background-color: #98424b;
+  background-color: #c95863;
 }
 
 .semantle-hints {
