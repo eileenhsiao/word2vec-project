@@ -40,18 +40,18 @@
             <a href="#algo-intro" class="placeholder-box nav-card">
               <span>Word2Vec演算法介紹</span>
             </a>
-            <a href="#ai-record-verify" class="placeholder-box nav-card">
-              <span>AI輔助學習紀錄<br />查證與修正</span>
+            <a href="#visualization" class="placeholder-box nav-card">
+              <span>視覺化說明</span>
             </a>
           </div>
 
           <!-- 下排 3 格 -->
           <div class="nav-row-bottom">
-            <a href="#visualization" class="placeholder-box nav-card">
-              <span>視覺化說明</span>
-            </a>
             <a href="#play-and-cases" class="placeholder-box nav-card">
               <span>實際遊玩<br />應用案例</span>
+            </a>
+            <a href="#ai-record-verify" class="placeholder-box nav-card">
+              <span>AI輔助學習紀錄<br />查證與修正</span>
             </a>
             <a href="#reflection" class="placeholder-box nav-card">
               <span>學習反思</span>
@@ -65,7 +65,6 @@
     <section id="algo-intro" class="content-section border-top">
       <div class="container">
         <h2 class="section-title text-center">Word2Vec演算法介紹</h2>
-        <!-- [灰色區塊標示 3] 演算法介紹大區塊（可放文字說明或架構圖） -->
         <div class="box-large article-content">
           <h3>簡介</h3>
           <div class="indent-level-1">
@@ -118,88 +117,15 @@
       </div>
     </section>
 
-    <!-- 區塊二：雙欄設計（左：AI輔助學習紀錄 / 右：查證與修正） -->
-    <section id="ai-record-verify" class="content-section border-top split-section">
-      <div class="container split-grid">
-        <!-- 左欄：AI輔助學習紀錄 -->
-        <div class="split-col">
-          <h2 class="section-title">AI輔助學習紀錄</h2>
-          <!-- [灰色區塊標示 4] 對話紀錄氣泡區 -->
-          <div class="chat-list">
-            <div class="chat-item chat-right">
-              <div class="placeholder-box chat-bubble">
-                <p class="placeholder-hint">[提問 1：輸入你問 AI 的問題]</p>
-              </div>
-              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
-            </div>
-
-            <div class="chat-item chat-left">
-              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
-              <div class="placeholder-box chat-bubble">
-                <p class="placeholder-hint">[AI 回覆 1：摘要 AI 的回答重點]</p>
-              </div>
-            </div>
-
-            <div class="chat-item chat-right">
-              <div class="placeholder-box chat-bubble">
-                <p class="placeholder-hint">[提問 2：輸入你的追問內容]</p>
-              </div>
-              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
-            </div>
-
-            <div class="chat-item chat-left">
-              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
-              <div class="placeholder-box chat-bubble">
-                <p class="placeholder-hint">[AI 回覆 2：摘要 AI 的補充說明]</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右欄：查證與修正 -->
-        <div class="split-col">
-          <h2 class="section-title">查證與修正</h2>
-          <!-- [灰色區塊標示 5] 查證與修正內容框 -->
-          <div class="placeholder-box box-tall">
-            <p class="placeholder-hint">[查證與修正區：記錄對 AI 回答的事實查核、論文比對與修正筆記]</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 區塊三：視覺化說明 -->
     <section id="visualization" class="content-section border-top">
       <div class="container">
         <h2 class="section-title">視覺化說明</h2>
 
         <div class="w2v-section">
-          <!-- 卡片 1：為什麼需要 Word2Vec -->
+          <!-- 卡片 1：CBOW vs Skip-gram -->
           <div class="w2v-card">
-            <h3>1. 為什麼需要 Word2Vec？從「One-Hot」到「詞向量」</h3>
-            <p>
-              在 Word2Vec 出現前，電腦常用 <strong>One-Hot Encoding（獨熱編碼）</strong> 來表示單字——假設字典有 10,000 個字，每個字就是一個長度
-              10,000、只有一個位置是 <code>1</code>（其餘皆為 <code>0</code>）的向量。
-            </p>
-            <ul class="w2v-list">
-              <li><strong>維度災難：</strong>字典越大，向量就越長且充滿無意義的 <code>0</code>。</li>
-              <li><strong>語意鴻溝：</strong>在數學上，「貓」和「狗」的向量內積為 0，「貓」和「冰箱」的內積也是 0，電腦完全看不出貓跟狗比較像。</li>
-            </ul>
-            <p>
-              <strong>Word2Vec 的解法：</strong>將每個詞壓縮成低維度（例如 100～300 維）的密集實數向量（Word
-              Embedding），並根據語言學的<strong>分布假說（Distributional Hypothesis）</strong>——「經常出現在相似上下文的詞，語意一定相近」來訓練座標。
-            </p>
-
-            <!-- [黑框圖片預留區 1] -->
-            <div class="diagram-placeholder">
-              <strong>🖼️ 建議配圖 1：【One-Hot 編碼 vs. Word2Vec 向量空間對比圖】</strong>
-              <p>左側畫出稀疏的 0/1 矩陣（例如：貓 = [1,0,0,0]、狗 = [0,1,0,0]、汽車 = [0,0,1,0]），標註「彼此垂直、無關聯」；右側畫出一個 2D/3D
-                座標系，把「貓、狗、兔子」畫在左下角聚成一團，把「汽車、公車、火車」畫在右上角聚成另一團，用虛線標示「語意相近 = 空間距離近」。</p>
-            </div>
-          </div>
-
-          <!-- 卡片 2：CBOW vs Skip-gram -->
-          <div class="w2v-card">
-            <h3>2. 兩大訓練架構：CBOW 與 Skip-gram</h3>
+            <h3>1. 兩大訓練架構：CBOW 與 Skip-gram</h3>
             <p>
               Word2Vec 透過一個簡單的<strong>三層類神經網路（輸入層 → 投影層 → 輸出層）</strong>玩「克漏字填空」來學習詞向量，主要分為兩種相反的訓練模式：
             </p>
@@ -209,7 +135,8 @@
                 <span class="badge">看旁邊，猜中間</span>
                 <h4>CBOW（Continuous Bag-of-Words）</h4>
                 <p><strong>運作方式：</strong>拿目標詞前後的「上下文單詞」作為輸入，預測中間挖空的「目標詞」。</p>
-                <p><strong>範例：</strong>輸入 <code>["我", "早上", "喝", "冰", "___","配", "蛋餅"]</code> → 預測中間詞是 <strong>「豆漿」</strong>。
+                <p><strong>範例：</strong>輸入 <code>["我", "早上", "喝", "冰", "___","配", "蛋餅"]</code> → 預測中間詞是
+                  <strong>「豆漿」</strong>。
                 </p>
                 <p><strong>特色：</strong>將所有上下文向量平均後一起預測，<strong>訓練速度快</strong>，對常見詞彙的表現非常穩定。</p>
               </div>
@@ -270,9 +197,9 @@
             </div>
           </div>
 
-          <!-- 卡片 3：2013 NeurIPS 論文的關鍵改良 -->
+          <!-- 卡片 2：2013 NeurIPS 論文的關鍵改良 -->
           <div class="w2v-card">
-            <h3>3. 讓模型又快又準的三大關鍵（2013 論文核心）</h3>
+            <h3>2. 讓模型又快又準的三大關鍵（2013 論文核心）</h3>
             <p>
               如果字典有 100 萬個字，每次預測都要計算所有字的機率（Softmax）會慢到無法訓練。Mikolov 等人在 2013 年的論文中提出了三項重要改良：
             </p>
@@ -282,32 +209,9 @@
               <li><strong>高頻詞降採樣（Subsampling）：</strong>像英文的 <code>"the"、"a"、"in"</code> 或中文的 <code>「的」、「了」</code>
                 出現太頻繁但資訊量極低。模型會依機率隨機丟棄這些高頻詞，讓訓練更聚焦在有意義的實詞上。</li>
               <li><strong>詞組識別（Phrase Representation）：</strong>將經常一起出現的字詞綁定成單一詞彙（例如將 <code>"New"</code> +
-                <code>"York"</code> 合併為 <code>"New_York"</code>），避免拆開後語意失真。</li>
+                <code>"York"</code> 合併為 <code>"New_York"</code>），避免拆開後語意失真。
+              </li>
             </ul>
-          </div>
-
-          <!-- 卡片 4：向量空間運算與相似度 -->
-          <div class="w2v-card">
-            <h3>4. 向量空間的語意魔法：餘弦相似度與詞彙加減</h3>
-            <p>
-              訓練完成後，我們會丟掉輸出層，只保留中間的「權重矩陣」作為每個字的座標。透過計算兩個向量之間的夾角（<strong>餘弦相似度 Cosine
-                Similarity</strong>），就能量化詞彙的相關程度（這也是《隱藏單字》遊戲中計算相似度的基礎概念之一）：
-            </p>
-            <ul class="w2v-list">
-              <li><strong>方向越一致（夾角越小）：</strong>相似度越接近 <code>1</code>（100%）。</li>
-              <li><strong>關係結構平移：</strong>向量之間甚至具備線性加減能力，最經典的例子就是
-                <code>Vector("國王") - Vector("男人") + Vector("女人") ≈ Vector("皇后")</code>。</li>
-            </ul>
-
-            <!-- [黑框圖片預留區 3] -->
-            <div class="diagram-placeholder">
-              <strong>🖼️ 建議配圖 3：【向量空間平行四邊形平移圖】</strong>
-              <p>
-                在 2D 座標平面上畫出兩組平行箭頭：<br />
-                • 左側「男人 → 國王」的向量箭頭，與右側「女人 → 皇后」的向量箭頭<strong>長度相等、方向完全平行</strong>。<br />
-                • 另一組可畫出「台灣 → 台北」平行於「韓國 → 首爾」，視覺化呈現 AI 如何學會「性別」與「首都」這類抽象關係結構。
-              </p>
-            </div>
           </div>
         </div>
       </div>
@@ -363,7 +267,7 @@
           <div class="case-stack">
             <!-- [灰色區塊標示 8] 應用案例上方標題/簡介條 -->
             <div class="case-header-bar">
-              <p class="text-center">魔鬼的計謀3 Hidden Word</p>
+              <p class="text-center">魔鬼的計謀3：<strong>Hidden Word</strong></p>
             </div>
 
             <!-- 設計圖中原本即為黑框的影音播放器區塊 -->
@@ -490,6 +394,65 @@
       </div>
     </section>
 
+    <!-- 區塊二：雙欄設計（左：AI輔助學習紀錄 / 右：查證與修正） -->
+    <section id="ai-record-verify" class="content-section border-top split-section">
+      <div class="container split-grid">
+        <!-- 左欄：AI輔助學習紀錄 -->
+        <div class="split-col">
+          <h2 class="section-title">AI輔助學習紀錄</h2>
+          <!-- [灰色區塊標示 4] 對話紀錄氣泡區 -->
+          <div class="chat-list">
+            <div class="chat-item chat-right">
+              <div class="placeholder-box chat-bubble">
+                <p class="text-align: right">CBOW與Skip-gram的比較</p>
+              </div>
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+            </div>
+
+            <div class="chat-item chat-left">
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+              <div class="placeholder-box chat-bubble">
+                <p class="text-align: left">
+                  [提供運作方式、範例、特色、兩者比較的表格]
+                </p>
+              </div>
+            </div>
+
+            <div class="chat-item chat-right">
+              <div class="placeholder-box chat-bubble">
+                <p class="text-align: right">Word2Vec是怎麼知道預測結果的對錯</p>
+              </div>
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+            </div>
+
+            <div class="chat-item chat-left">
+              <div class="placeholder-box chat-avatar" aria-hidden="true"></div>
+              <div class="placeholder-box chat-bubble">
+                <p class="text-align: left">
+                  透過負採樣（Negative Sampling）、高頻詞降採樣（Subsampling）、詞組識別（Phrase Representation）
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄：查證與修正 -->
+        <div class="split-col">
+          <h2 class="section-title">查證與修正</h2>
+          <!-- [灰色區塊標示 5] 查證與修正內容框 -->
+          <div class="placeholder-box box-tall">
+            <h3>第二個問題的查證</h3>
+            <p>
+              Word2Vec論文[2.1,2.2,2.3]
+            </p>
+            <br/>
+            <img src="assets\verify_2.png">
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
     <!-- 區塊五：學習反思 -->
     <section id="reflection" class="content-section border-top">
       <div class="container">
@@ -508,10 +471,12 @@
       <div class="text-center footer-info-box">
         <p class="footer-links">
           present by 數位四甲 111219026 蕭郁穎 ｜
-          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref1" rel="noopener noreferrer">參考資料1</a>
-          ｜
+          <a href="https://hackmd.io/community/@CZ-Chuang/HJRA9nNqv?" target="_ref1"
+            rel="noopener noreferrer">參考資料1</a>｜
           <a href="https://hackmd.io/community/@france5289/Word2Vec_1?utm_source=community&utm_medium=rec"
-            target="_ref2" rel="noopener noreferrer">參考資料2</a>
+            target="_ref2" rel="noopener noreferrer">參考資料2</a>｜
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf"
+            target="_ref3" rel="noopener noreferrer">Word2Vec論文</a>
         </p>
       </div>
     </div>
