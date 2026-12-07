@@ -434,7 +434,7 @@
             <!-- 對話 4 -->
             <div class="chat-item chat-left">
               <div class="chat-avatar">
-                <img src="assets\ai_avatar.jpg"/>
+                <img src="./assets/ai_avatar.jpg" alt="AI頭像" />
               </div>
               <div class="box chat-bubble">
                 <p>透過負採樣（Negative Sampling）、高頻詞降採樣（Subsampling）、詞組識別（Phrase Representation）</p>
@@ -442,23 +442,21 @@
             </div>
           </div>
         </div>
-      </div>
+        <!-- 原本這裡多了一個 </div>，已刪除，讓右欄留在 split-grid 內 -->
 
-      <!-- 右欄：查證與修正 -->
-      <div class="split-col">
-        <h2 class="section-title">查證與修正</h2>
-        <!-- [灰色區塊標示 5] 查證與修正內容框 -->
-        <div class="box box-tall verify-box">
-          <h3>第二個問題的查證</h3>
-          <p class="links">
-            <a href="https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf"
-              target="_verify1" rel="noopener noreferrer">Word2Vec論文[2.1,2.2,2.3]</a>
-          </p>
-          <img src="assets\verify_2.png" alt="Word2Vec論文查證截圖" class="zoomable-img" title="點擊放大檢視" />
-          <span class="zoom-hint text-align: right">*點擊圖片可放大檢視細節</span>
+        <!-- 右欄：查證與修正 -->
+        <div class="split-col">
+          <h2 class="section-title">查證與修正</h2>
+          <div class="box box-tall verify-box">
+            <h3>第二個問題的查證</h3>
+            <p class="links">
+              <a href="https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf"
+                target="_verify1" rel="noopener noreferrer">Word2Vec論文[2.1,2.2,2.3]</a>
+            </p>
+            <img src="./assets/verify_2.png" alt="Word2Vec論文查證截圖" class="zoomable-img" title="點擊放大檢視" />
+            <span class="zoom-hint" style="text-align: right;">*點擊圖片可放大檢視細節</span>
+          </div>
         </div>
-      </div>
-      </div>
       </div>
     </section>
 

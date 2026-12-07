@@ -276,9 +276,11 @@ body {
 .split-col:first-child {
   border-right: 1px solid var(--divider-color);
   padding-left: 0;
+  padding-right: 36px;
 }
 
 .split-col:last-child {
+  padding-left: 36px;
   padding-right: 0;
 }
 
@@ -302,11 +304,11 @@ body {
   padding: 14px 18px;
 }
 
-.chat-left{
+.chat-left {
   text-align: left;
 }
 
-.chat-right{
+.chat-right {
   text-align: right;
 }
 
@@ -314,8 +316,9 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: none; /* 保留黑框輪廓，若不想要外框可改為 none */
-  overflow: hidden; 
+  border: none;
+  /* 保留黑框輪廓，若不想要外框可改為 none */
+  overflow: hidden;
   padding: 0;
   flex-shrink: 0;
   background-color: #f0f0f0;
@@ -783,16 +786,23 @@ body {
 
   /* 雙欄改為單欄堆疊，移除垂直分隔線改為水平分隔線 */
   .split-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .split-col {
-    padding: 44px 0;
+    padding: 44px 20px;
   }
 
   .split-col:first-child {
-    border-right: none;
-    border-bottom: 1px solid var(--divider-color);
+    border-right: 1px solid var(--divider-color);
+    border-bottom: none;
+    padding-left: 0;
+    padding-right: 20px;
+  }
+
+  .split-col:last-child {
+    padding-left: 20px;
+    padding-right: 0;
   }
 
   .box-large {
@@ -866,8 +876,19 @@ body {
     padding: 36px 0;
   }
 
-  .split-col {
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .split-col,
+  .split-col:first-child,
+  .split-col:last-child {
     padding: 36px 0;
+    border-right: none;
+  }
+
+  .split-col:first-child {
+    border-bottom: 1px solid var(--divider-color);
   }
 
   .chat-avatar {
