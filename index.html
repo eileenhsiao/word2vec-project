@@ -48,10 +48,10 @@
           <!-- 下排 3 格 -->
           <div class="nav-row-bottom">
             <a href="#play-and-cases" class="placeholder-box nav-card">
-              <span>實際遊玩<br />應用案例</span>
+              <span>實際遊玩<br/>應用案例</span>
             </a>
             <a href="#ai-record-verify" class="placeholder-box nav-card">
-              <span>AI輔助學習紀錄<br />查證與修正</span>
+              <span>AI輔助學習紀錄<br/>查證與修正</span>
             </a>
             <a href="#reflection" class="placeholder-box nav-card">
               <span>學習反思</span>
@@ -72,7 +72,7 @@
             <p>簡單來說，Word2Vec是一個「幫文字發座標」的機器學習演算法，意思越像的詞，座標距離就越近。</p>
           </div>
 
-          <hr />
+          <hr/>
 
           <h3>解決的問題</h3>
           <div class="indent-level-1">
@@ -83,7 +83,7 @@
             </ol>
           </div>
 
-          <hr />
+          <hr/>
 
           <h3>運作流程</h3>
           <div class="indent-level-1">
@@ -103,7 +103,7 @@
             </div>
           </div>
 
-          <hr />
+          <hr/>
 
           <h3>常見應用</h3>
           <div class="indent-level-1">
@@ -127,7 +127,7 @@
           <div class="w2v-card">
             <h3>1. 兩大訓練架構：CBOW 與 Skip-gram</h3>
             <p>
-              Word2Vec 透過一個簡單的<strong>三層類神經網路（輸入層 → 投影層 → 輸出層）</strong>玩「克漏字填空」來學習詞向量，主要分為兩種相反的訓練模式：
+              Word2Vec透過一個簡單的<strong>三層類神經網路（輸入層 → 投影層 → 輸出層）</strong>玩「克漏字填空」來學習詞向量，主要分為兩種相反的訓練模式：
             </p>
 
             <div class="model-grid">
@@ -152,14 +152,7 @@
 
             <!-- [黑框圖片預留區 2] -->
             <div class="diagram-placeholder">
-              <strong>🖼️ 建議配圖 2：【CBOW 與 Skip-gram 神經網路架構並排圖】</strong>
-              <p>
-                畫面分為左右兩半：<br />
-                • <strong>左半邊（CBOW）：</strong>上方有 4 個輸入框 <code>w(t-2), w(t-1), w(t+1), w(t+2)</code> → 箭頭匯聚到中間的「投影層（SUM /
-                平均）」 → 向下輸出 1 個目標詞 <code>w(t)</code>。<br />
-                • <strong>右半邊（Skip-gram）：</strong>上方只有 1 個輸入框 <code>w(t)</code> → 進入中間「投影層」 → 向下發散出 4 個輸出框
-                <code>w(t-2), w(t-1), w(t+1), w(t+2)</code>。
-              </p>
+              <img src="./assets/CBOW&Skipgram_compair.jpg" alt="CBOW與Skip-gram比較" class="zoomable-img" title="點擊放大檢視" />
             </div>
 
             <div class="w2v-table-wrap">
@@ -199,12 +192,12 @@
 
           <!-- 卡片 2：2013 NeurIPS 論文的關鍵改良 -->
           <div class="w2v-card">
-            <h3>2. 讓模型又快又準的三大關鍵（2013 論文核心）</h3>
+            <h3>2. 讓模型又快又準的三大關鍵</h3>
             <p>
-              如果字典有 100 萬個字，每次預測都要計算所有字的機率（Softmax）會慢到無法訓練。Mikolov 等人在 2013 年的論文中提出了三項重要改良：
+              如果字典有100萬個字，每次預測都要計算所有字的機率（Softmax）會慢到無法訓練，因此提出了三項重要改良：
             </p>
             <ul class="w2v-list">
-              <li><strong>負採樣（Negative Sampling）：</strong>每次更新權重時，不計算全部 100 萬個字，而是只挑出「1 個正確答案（正樣本）」和隨機抽樣「5～20
+              <li><strong>負採樣（Negative Sampling）：</strong>每次更新權重時，不計算全部100萬個字，而是只挑出「1個正確答案（正樣本）」和隨機抽樣「5～20
                 個無關的錯誤單字（負樣本）」來做二元分類，大幅提升訓練速度。</li>
               <li><strong>高頻詞降採樣（Subsampling）：</strong>像英文的 <code>"the"、"a"、"in"</code> 或中文的 <code>「的」、「了」</code>
                 出現太頻繁但資訊量極低。模型會依機率隨機丟棄這些高頻詞，讓訓練更聚焦在有意義的實詞上。</li>
@@ -258,7 +251,7 @@
               </table>
             </div>
           </div>
-          <p style="color: #999999; size: 3px; text-align: right;">*此區塊有參考"Semantle"</p>
+          <p style="color: #999999; size: 3px; text-align: right;">*此區塊有參考「Semantle」</p>
         </div>
 
         <!-- 右欄：應用案例 -->
@@ -290,11 +283,11 @@
                 <div class="collapsible-content">
                   <ol class="rule-list-main">
                     <li>〈隱藏單字〉是一款利用「相似度」概念，在隱藏自己單字的同時，猜出對手隱藏單字的遊戲。</li>
-                    <hr />
+                    <hr/>
                     <li>每位玩家從自己的5個詞彙中選擇1個作為隱藏詞。</li>
-                    <hr />
+                    <hr/>
                     <li>每一輪由「提供提示」與「推測答案」組成。</li>
-                    <hr />
+                    <hr/>
                     <li>
                       提供提示
                       <ol class="rule-list-roman">
@@ -309,7 +302,7 @@
                         </li>
                       </ol>
                     </li>
-                    <hr />
+                    <hr/>
                     <li>
                       相似度是利用AI計算得出的，使用的AI模型是學習過龐大文本數據的語言模型，綜合以下三個要素來得出單詞之間的相似度數值。
                       <ol class="rule-list-roman">
@@ -318,7 +311,7 @@
                         <li>關係結構：單詞之間是以何種關係相互連結。</li>
                       </ol>
                     </li>
-                    <hr />
+                    <hr/>
                     <li>
                       推論答案
                       <ol class="rule-list-roman">
@@ -342,7 +335,7 @@
                     </p>
                   </div>
 
-                  <hr />
+                  <hr/>
 
                   <ul class="strategy-bullet-list">
                     <li><strong>語義距離</strong>：意思越相近距離越近，越無關距離越遠。意思相反並不代表語義距離會變遠，而是無關才會變遠。</li>
@@ -350,28 +343,28 @@
                     <li><strong>關係結構</strong>：掌握兩個詞彙之間的關係。</li>
                   </ul>
 
-                  <hr />
+                  <hr/>
 
                   <p class="strategy-title"><strong>多義詞運用</strong></p>
                   <div class="indent-level-1">
                     <p>多義詞在語義距離較近、語境共生程度較高或關係結構較緊密的詞彙種類會更多。</p>
                   </div>
 
-                  <hr />
+                  <hr/>
 
                   <p class="strategy-title"><strong>反義詞運用</strong></p>
                   <div class="indent-level-1">
                     <p>在語義距離、語境共生、關係結構中，僅語義距離略有不同，其餘兩項皆相當接近。</p>
                   </div>
 
-                  <hr />
+                  <hr/>
 
                   <p class="strategy-title"><strong>活用上位詞</strong></p>
                   <div class="indent-level-1">
                     <p>語義距離、語境共生、關係結構皆相當接近。</p>
                   </div>
 
-                  <hr />
+                  <hr/>
 
                   <p class="strategy-title"><strong>提供同義詞</strong></p>
                   <div class="indent-level-1">
@@ -380,7 +373,7 @@
                     </p>
                   </div>
 
-                  <hr />
+                  <hr/>
 
                   <p class="strategy-title"><strong>誘導聯想</strong></p>
                   <div class="indent-level-1">
@@ -400,6 +393,7 @@
         <!-- 左欄：AI輔助學習紀錄 -->
         <div class="split-col">
           <h2 class="section-title">AI輔助學習紀錄</h2>
+          <p style="color: #555555;">*以下詳細回答都集中整理在視覺化說明區塊</p>
           <div class="chat-list">
             <!-- 對話 1 -->
             <div class="chat-item chat-right">
@@ -410,7 +404,7 @@
                 <img src="./assets/user_avatar.jpg"/>
               </div>
             </div>
-
+            <hr/>
             <!-- 對話 2 -->
             <div class="chat-item chat-left">
               <div class="chat-avatar">
@@ -424,7 +418,7 @@
             <!-- 對話 3 -->
             <div class="chat-item chat-right">
               <div class="box chat-bubble">
-                <p style="text-align: right;">Word2Vec是怎麼知道預測結果的對錯</p>
+                <p style="text-align: right;">Word2Vec是怎麼知道預測結果的對錯？</p>
               </div>
               <div class="chat-avatar">
                 <img src="./assets/user_avatar.jpg"/>
@@ -437,12 +431,14 @@
                 <img src="./assets/ai_avatar.jpg" alt="AI頭像" />
               </div>
               <div class="box chat-bubble">
-                <p style="text-align: left;">透過負採樣（Negative Sampling）、高頻詞降採樣（Subsampling）、詞組識別（Phrase Representation）</p>
+                <p style="text-align: left;">透過負採樣（Negative Sampling）、高頻詞降採樣（Subsampling）、詞組識別（Phrase Representation）。</p>
               </div>
             </div>
           </div>
+          <p>在查詢資料的過程中，即使我已經理解CBOW與Skip-gram分別的運作方式，我也想不到可以在比較中列出「低頻詞表現」這項差異。</p>
+          <p>AI也提供我很多靠近生活的例子，有助於快速理解。</p>
         </div>
-        <!-- 原本這裡多了一個 </div>，已刪除，讓右欄留在 split-grid 內 -->
+        
 
         <!-- 右欄：查證與修正 -->
         <div class="split-col">
