@@ -292,11 +292,19 @@ body {
   padding: 14px 18px;
 }
 
+.chat-left{
+  text-align: left;
+}
+
+.chat-right{
+  text-align: right;
+}
+
 .chat-avatar {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 2px solid var(--border-black); /* 保留黑框輪廓，若不想要外框可改為 none */
+  border: none; /* 保留黑框輪廓，若不想要外框可改為 none */
   overflow: hidden; 
   padding: 0;
   flex-shrink: 0;
