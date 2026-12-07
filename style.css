@@ -186,6 +186,10 @@ body {
   transform: translateY(-2px);
 }
 
+.nav-text{
+  color: #101029
+}
+
 /* ==================== 一般內容區塊 ==================== */
 .content-section {
   padding: 64px 0;
