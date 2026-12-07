@@ -31,15 +31,14 @@ body {
 
 /* ==================== 灰色區塊黑框標示樣式 ==================== */
 .placeholder-box {
-  border: 2px solid var(--divider-color);
-  /*最後改none*/
+  border: none;
   background-color: #ffffff;
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
+  
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
