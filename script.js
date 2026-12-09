@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", (event) => {
       const targetId = link.getAttribute("href");
 
-      // 忽略空錨點
       if (!targetId || targetId === "#") return;
 
       const targetElement = document.querySelector(targetId);
@@ -14,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
-      // 動態取得目前斷點下的導覽列高度，避免遮擋目標標題
       const navbarHeight = topNavbar ? topNavbar.offsetHeight : 0;
       const targetPosition =
         targetElement.getBoundingClientRect().top + window.scrollY - navbarHeight;
@@ -24,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
         behavior: "smooth",
       });
 
-      // 同步更新網址列 Hash（不觸發瀏覽器預設生硬跳轉）
       history.pushState(null, "", targetId);
     });
   });
@@ -100,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedFile = e.target.value;
         localStorage.setItem("my_semantle_last_puzzle", selectedFile);
 
-        // 1. 切換當下立刻清空記憶體狀態與畫面表格，避免殘留上一題紀錄
         guesses = [];
         latestWord = "";
         msgEl.textContent = "";
@@ -122,12 +118,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const puzzleData = await res.json();
 
-      // 2. 防止快速連點切換關卡時，舊請求較晚回來蓋掉目前選中的關卡
       if (selectEl && selectEl.value !== filePath) return;
 
       currentPuzzle = puzzleData;
 
-      // 3. 讀取該題本地存檔（無存檔時會自動將 guesses 設為 []）
       loadProgress(currentPuzzle.id);
       msgEl.textContent = "";
 
@@ -143,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
         msgEl.textContent = `🎉 本題已破關！答案是 "${solvedRecord.word}"（共猜了 ${guesses.length} 次）。`;
       }
 
-      // 4. 立即重繪表格（若該題有歷史紀錄會立刻顯示，沒紀錄則維持空白）
       renderTable();
     } catch (err) {
       console.error("載入題目失敗：", err);
@@ -176,13 +169,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let score = 0;
     let rank = null;
 
-    // 判定是否在前 5000 名內
     if (record && record[1] <= 5000) {
       score = record[0];
       rank = record[1];
     } else {
       score = 0;
-      rank = 5001; // 5000 名以外
+      rank = 5001;
     }
 
     latestWord = word;
@@ -226,7 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const barPercent = Math.max(5, Math.round(((1000 - item.rank) / 1000) * 100));
         barHtml = `<div class="bar-bg"><div class="bar-fill" style="width: ${barPercent}%;"></div></div>`;
       } else if (item.rank <= 5000) {
-        // 1001 ~ 5000 名：只顯示排名文字，不產生 barHtml
         rankDisplay = `第 ${item.rank} 名 / 5000`;
       } else {
         rankDisplay = "距離很遠 (5000名外)";
@@ -279,21 +270,19 @@ document.addEventListener("DOMContentLoaded", () => {
     initSemantle();
   }
 
-  // ==================== 圖片點擊放大燈箱 (Lightbox) ====================
   const lightboxModal = document.getElementById("image-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
 
   if (lightboxModal && lightboxImg) {
-    // 支援頁面上所有帶有 .zoomable-img 的圖片（包含未來在視覺化說明加入的圖）
     document.addEventListener("click", (e) => {
       if (e.target.classList.contains("zoomable-img")) {
         lightboxImg.src = e.target.src;
         lightboxCaption.textContent = e.target.alt || "";
         lightboxModal.classList.add("active");
         lightboxModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden"; // 鎖定背景捲動
+        document.body.style.overflow = "hidden";
       }
     });
 
@@ -307,14 +296,12 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxClose.addEventListener("click", closeLightbox);
     }
 
-    // 點擊黑色遮罩背景關閉（點擊圖片本身不關閉）
     lightboxModal.addEventListener("click", (e) => {
       if (e.target === lightboxModal) {
         closeLightbox();
       }
     });
 
-    // 按下 Esc 鍵關閉
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && lightboxModal.classList.contains("active")) {
         closeLightbox();
