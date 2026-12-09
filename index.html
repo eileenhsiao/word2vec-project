@@ -14,7 +14,7 @@
   <header class="top-navbar">
     <div class="nav-container">
       <a href="#main" class="brand-logo" style="color: #ffffff;">Word2Vec</a>
-      <class="nav-info-link" >數位四甲 111219026 蕭郁穎</a>
+      <class="nav-info-link">數位四甲 111219026 蕭郁穎</a>
     </div>
   </header>
 
@@ -22,16 +22,16 @@
     <section id="main" class="hero-section">
       <div class="container">
         <div class="text-center hero-title-box">
-          <h1>Word2Vec</h1>
+          <h1>— Word2Vec —</h1>
         </div>
 
         <div class="text-center hero-subtitle-box">
-          <p>透過預測上下文來學習詞彙語意，並將每個單詞轉換為高維空間向量的神經網路模型。</p>
+          <p>- 透過預測上下文來學習詞彙語意，並將每個單詞轉換為高維空間向量的神經網路模型 -</p>
         </div>
 
-        
+
         <nav class="hero-nav-grid" aria-label="章節快速導覽">
-          
+
           <div class="nav-row-top">
             <a href="#algo-intro" class="placeholder-box nav-card nav-text">
               <span>Word2Vec演算法介紹</span>
@@ -41,12 +41,12 @@
             </a>
           </div>
 
-          <div class="nav-row-bottom" >
+          <div class="nav-row-bottom">
             <a href="#play-and-cases" class="placeholder-box nav-card nav-text">
-              <span>實際遊玩<br/>應用案例</span>
+              <span>實際遊玩<br />應用案例</span>
             </a>
             <a href="#ai-record-verify" class="placeholder-box nav-card nav-text">
-              <span>AI輔助學習紀錄<br/>查證與修正</span>
+              <span>AI輔助學習紀錄<br />查證與修正</span>
             </a>
             <a href="#reflection" class="placeholder-box nav-card nav-text">
               <span>學習反思</span>
@@ -67,7 +67,7 @@
             <p>簡單來說，Word2Vec是一個「幫文字發座標」的機器學習演算法，意思越像的詞，座標距離就越近。</p>
           </div>
 
-          <hr/>
+          <hr />
 
           <h3>解決的問題</h3>
           <div class="indent-level-1">
@@ -78,7 +78,7 @@
             </ol>
           </div>
 
-          <hr/>
+          <hr />
 
           <h3>運作流程</h3>
           <div class="indent-level-1">
@@ -98,7 +98,7 @@
             </div>
           </div>
 
-          <hr/>
+          <hr />
 
           <h3>常見應用</h3>
           <div class="indent-level-1">
@@ -144,7 +144,8 @@
               </div>
             </div>
             <div class="diagram-placeholder">
-              <img src="./assets/CBOW&Skipgram_compair.jpg" alt="CBOW與Skip-gram比較" class="zoomable-img" title="點擊放大檢視" />
+              <img src="./assets/CBOW&Skipgram_compair.jpg" alt="CBOW與Skip-gram比較" class="zoomable-img"
+                title="點擊放大檢視" />
             </div>
 
             <div class="w2v-table-wrap">
@@ -188,7 +189,8 @@
               如果字典有100萬個字，每次預測都要計算所有字的機率（Softmax）會慢到無法訓練，因此提出了三項重要改良：
             </p>
             <ul class="w2v-list">
-              <li><strong>負採樣（Negative Sampling）：</strong>每次更新權重時，不計算全部100萬個字，而是只挑出「1個正確答案（正樣本）」和隨機抽樣「5～20個無關的錯誤單字（負樣本）」來做二元分類，大幅提升訓練速度。</li>
+              <li><strong>負採樣（Negative
+                  Sampling）：</strong>每次更新權重時，不計算全部100萬個字，而是只挑出「1個正確答案（正樣本）」和隨機抽樣「5～20個無關的錯誤單字（負樣本）」來做二元分類，大幅提升訓練速度。</li>
               <li><strong>高頻詞降採樣（Subsampling）：</strong>像英文的 <code>"the"、"a"、"in"</code> 或中文的 <code>「的」、「了」</code>
                 出現太頻繁但資訊量極低。模型會依機率隨機丟棄這些高頻詞，讓訓練更聚焦在有意義的實詞上。</li>
               <li><strong>詞組識別（Phrase Representation）：</strong>將經常一起出現的字詞綁定成單一詞彙（例如將 <code>"New"</code> +
@@ -247,7 +249,7 @@
         <div class="split-col">
           <h2 class="section-title text-center">應用案例</h2>
           <div class="case-stack">
-            
+
             <div class="case-header-bar">
               <p class="text-center">魔鬼的計謀3：<strong>Hidden Word</strong></p>
             </div>
@@ -261,20 +263,17 @@
             </div>
 
             <div class="case-desc-box">
-              <p class="">其實選擇Word2Vec的原因就是因為最近看了魔鬼的計謀3之後覺得Hidden
-                Word這個遊戲很有趣。<br>在玩家給出提示詞時，也在想它是如何計算相似度。明明有些單詞在我們腦中是高相關，但AI計算出來的相似度卻不高，或著明明是反義詞卻也可以產生高相似度。</p>
-              <br>
               <!-- 1. 遊戲介紹 -->
               <details class="collapsible-box">
                 <summary>遊戲介紹▾</summary>
                 <div class="collapsible-content">
                   <ol class="rule-list-main">
                     <li>〈隱藏單字〉是一款利用「相似度」概念，在隱藏自己單字的同時，猜出對手隱藏單字的遊戲。</li>
-                    <hr/>
+                    <hr />
                     <li>每位玩家從自己的5個詞彙中選擇1個作為隱藏詞。</li>
-                    <hr/>
+                    <hr />
                     <li>每一輪由「提供提示」與「推測答案」組成。</li>
-                    <hr/>
+                    <hr />
                     <li>
                       提供提示
                       <ol class="rule-list-roman">
@@ -289,7 +288,7 @@
                         </li>
                       </ol>
                     </li>
-                    <hr/>
+                    <hr />
                     <li>
                       相似度是利用AI計算得出的，使用的AI模型是學習過龐大文本數據的語言模型，綜合以下三個要素來得出單詞之間的相似度數值。
                       <ol class="rule-list-roman">
@@ -298,7 +297,7 @@
                         <li>關係結構：單詞之間是以何種關係相互連結。</li>
                       </ol>
                     </li>
-                    <hr/>
+                    <hr />
                     <li>
                       推論答案
                       <ol class="rule-list-roman">
@@ -322,7 +321,7 @@
                     </p>
                   </div>
 
-                  <hr/>
+                  <hr />
 
                   <ul class="strategy-bullet-list">
                     <li><strong>語義距離</strong>：意思越相近距離越近，越無關距離越遠。意思相反並不代表語義距離會變遠，而是無關才會變遠。</li>
@@ -330,28 +329,28 @@
                     <li><strong>關係結構</strong>：掌握兩個詞彙之間的關係。</li>
                   </ul>
 
-                  <hr/>
+                  <hr />
 
                   <p class="strategy-title"><strong>多義詞運用</strong></p>
                   <div class="indent-level-1">
                     <p>多義詞在語義距離較近、語境共生程度較高或關係結構較緊密的詞彙種類會更多。</p>
                   </div>
 
-                  <hr/>
+                  <hr />
 
                   <p class="strategy-title"><strong>反義詞運用</strong></p>
                   <div class="indent-level-1">
                     <p>在語義距離、語境共生、關係結構中，僅語義距離略有不同，其餘兩項皆相當接近。</p>
                   </div>
 
-                  <hr/>
+                  <hr />
 
                   <p class="strategy-title"><strong>活用上位詞</strong></p>
                   <div class="indent-level-1">
                     <p>語義距離、語境共生、關係結構皆相當接近。</p>
                   </div>
 
-                  <hr/>
+                  <hr />
 
                   <p class="strategy-title"><strong>提供同義詞</strong></p>
                   <div class="indent-level-1">
@@ -360,7 +359,7 @@
                     </p>
                   </div>
 
-                  <hr/>
+                  <hr />
 
                   <p class="strategy-title"><strong>誘導聯想</strong></p>
                   <div class="indent-level-1">
@@ -380,21 +379,21 @@
         <div class="split-col">
           <h2 class="section-title">AI輔助學習紀錄</h2>
           <p style="color: #555555;">*以下詳細回答都集中整理在視覺化說明區塊</p>
-          <br/>
+          <br />
           <div class="chat-list">
-            
+
             <div class="chat-item chat-right">
               <div class="box chat-bubble">
                 <p style="text-align: right;">CBOW與Skip-gram的比較</p>
               </div>
               <div class="chat-avatar">
-                <img src="./assets/user_avatar.jpg"/>
+                <img src="./assets/user_avatar.jpg" />
               </div>
             </div>
-            
+
             <div class="chat-item chat-left">
               <div class="chat-avatar">
-                <img src="./assets/ai_avatar.jpg"/>
+                <img src="./assets/ai_avatar.jpg" />
               </div>
               <div class="box chat-bubble">
                 <p style="text-align: left;">[提供運作方式、範例、特色、兩者比較的表格]</p>
@@ -406,7 +405,7 @@
                 <p style="text-align: right;">Word2Vec是怎麼知道預測結果的對錯？</p>
               </div>
               <div class="chat-avatar">
-                <img src="./assets/user_avatar.jpg"/>
+                <img src="./assets/user_avatar.jpg" />
               </div>
             </div>
 
@@ -415,16 +414,26 @@
                 <img src="./assets/ai_avatar.jpg" alt="AI頭像" />
               </div>
               <div class="box chat-bubble">
-                <p style="text-align: left;">透過負採樣（Negative Sampling）、高頻詞降採樣（Subsampling）、詞組識別（Phrase Representation）。</p>
+                <p style="text-align: left;">透過負採樣（Negative Sampling）、高頻詞降採樣（Subsampling）、詞組識別（Phrase Representation）。
+                </p>
               </div>
             </div>
           </div>
-          <br/>
-          <hr/>
-          <p>在查詢資料的過程中，即使我已經理解CBOW與Skip-gram分別的運作方式，我也想不到可以在比較中列出「低頻詞表現」這項差異。</p>
-          <p>AI也提供我很多靠近生活的例子，有助於快速理解。</p>
+          <br />
+          <hr />
+          <div class="indent-level-1">
+            <h4>AI的回答如何幫助我理解</h4>
+            <div class="indent-level-2">
+              <ol class="custom-list">
+                <li>
+                  在查詢資料與整理筆記的過程中，即使我已經大致理解CBOW與Skip-gram各自的運作方式，但自己整理時只會寫出「輸入與輸出方向相反」。透過AI的對照整理，我才注意到兩者在「低頻詞表現」與「訓練速度」上的差異，這些都是我原本完全沒想到的比較切入點。
+                </li>
+                <li>面對高維度向量空間、分布假說等抽象概念，AI提供了貼近日常生活的例子，讓我能快速理解。</li>
+              </ol>
+            </div>
+          </div>
         </div>
-        
+
 
         <!-- 查證與修正 -->
         <div class="split-col">
@@ -436,7 +445,6 @@
                 target="_verify1" rel="noopener noreferrer">Word2Vec論文[2.1,2.2,2.3]</a>
             </p>
             <img src="./assets/verify_2.png" alt="Word2Vec論文查證截圖" class="zoomable-img" title="點擊放大檢視" />
-            <span class="zoom-hint" style="text-align: right;">*點擊圖片可放大檢視細節</span>
           </div>
         </div>
       </div>
@@ -446,8 +454,44 @@
     <section id="reflection" class="content-section border-top">
       <div class="container">
         <h2 class="section-title">學習反思</h2>
-        <div class="box-medium">
-          <p style="text-align: left;">寫什麼</p>
+        <div class="box-large article-content">
+          <h3>簡短說明AI對學習的幫助</h3>
+          <div class="indent-level-1">
+            <p>能用貼近生活的例子幫我快速理解概念，也能幫我把冗長的英文論文提煉成易讀的重點架構，大幅縮短我學習的時間。</p>
+          </div>
+
+          <hr />
+
+          <h3>AI回答的限制</h3>
+          <div class="indent-level-1">
+            <ol class="custom-list">
+              <li>當要求AI用淺顯易懂的方式解釋時，它會省略背後的數學推導；若要確保答案的正確與否，仍需回頭對照原始論文與技術筆記。</li>
+              <li>針對較新或特定的應用情境，例如魔鬼的計謀3中Hidden Word的具體規則與策略，我還是需要自己去查韓文的Namu.wiki翻譯後貼上。</li>
+            </ol>
+          </div>
+
+          <hr />
+
+          <h3>我最後真正學會了什麼</h3>
+          <div class="indent-level-1">
+            <div class="indent-level-1">
+              <ul class="custom-list bullet-list">
+                <li>Word2Vec的核心運作原理</li>
+                <li>詞語向量位置的修正與優化機制</li>
+                <li>結果驗證與語意運算方式</li>
+              </ul>
+            </div>
+          </div>
+
+          <hr />
+
+          <h3>其他（從娛樂觀察到知識實作的收穫）</h3>
+          <div class="indent-level-1">
+            <p>這次學習最大的收穫是體會到「帶著問題去學」的效果遠勝於死背理論。
+              其實當初會選擇研究Word2Vec，正是因為最近看了魔鬼的計謀3，覺得裡面的Hidden
+              Word遊戲非常有趣。看著玩家給出提示詞時，我開始好奇背後的AI究竟是如何計算相似度的，為什麼有些單詞在我們腦中明明高度相關，AI算出的數值卻不高，或者明明是反義詞卻能產生極高的相似度？
+              於是透過自己查詢相關文章、資料，並向AI提問、求證，最終了解了詞向量與上下文共生的運作方式、分析詞語之間相似度的方法。</p>
+          </div>
         </div>
       </div>
     </section>
